@@ -1,73 +1,1847 @@
 <!doctype html>
 <html lang="th">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfolio Studio • แบบกรอก Prompt สำหรับ Canva</title>
+<meta name="color-scheme" content="dark">
+<title>Portfolio Studio • แบบกรอก Prompt สำหรับ Canva AI &amp; Canva Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 80% 640px at 80% 0,#262055,transparent),#090b15;color:#f7f8ff;font:16px/1.65 "Leelawadee UI",Tahoma,sans-serif}
-main{width:min(900px,93%);margin:0 auto;padding:46px 0 64px}header{position:relative;isolation:isolate;padding:10px 12px 24px}svg{width:35%;position:absolute;right:0;top:-24px;z-index:-1}small{letter-spacing:2px;color:#75edff;font:bold 12px/1.6 Arial}
-h1{font:bold clamp(38px,7vw,74px)/1.07 Arial;letter-spacing:-.055em;margin:18px 0}h1 span{color:#bda6ff}header p{max-width:64%}p{margin:6px 0 18px;color:#bbc3da}h2{font-size:26px;margin:6px 0 0}
-section,footer{background:#111525ed;border:1px solid #2d344d;border-radius:22px;padding:clamp(18px,4vw,34px);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.wide{grid-column:1/-1}
-label{font-weight:600}input,textarea{margin-top:7px;padding:12px 14px;width:100%;border-radius:11px;border:1px solid #39415d;color:white;font:400 16px/1.55 "Leelawadee UI",Tahoma,sans-serif;background:#090d1b;display:block;resize:vertical}
-::placeholder{color:#929cb9}input:focus,textarea:focus,button:focus-visible{outline:2px solid #82e9ff;outline-offset:2px}button{border:1px solid #655795;border-radius:30px;cursor:pointer;padding:12px 22px;color:white;background:#25203f;font:inherit;font-weight:bold}button:first-child{border-color:#86eeff;background:#86eeff;color:#071429}button:hover{filter:brightness(1.12)}nav{display:flex;gap:12px;flex-wrap:wrap}footer{border-color:#665394;background:linear-gradient(120deg,#201c39,#10172a)}summary{cursor:pointer;color:#dcd1ff;padding-top:8px}#status{display:block;color:#98f2ff;margin-top:12px}aside{font-size:14px;color:#bac3db;text-align:center}
-@media(max-width:640px){.grid{grid-template-columns:1fr}header p{max-width:100%}svg{width:33%;top:10px;opacity:.65}h1{max-width:68%}main{padding-top:24px}button{width:100%}}
+:root{
+  --bg:#070913;
+  --bg-elev:#0e1324;
+  --bg-card:rgba(15,20,38,.86);
+  --bg-input:#090d1b;
+  --border:rgba(130,148,205,.22);
+  --border-strong:rgba(134,238,255,.45);
+  --text:#f4f7ff;
+  --muted:#aeb8d4;
+  --subtle:#8490b3;
+  --cyan:#5ae8ff;
+  --violet:#a685ff;
+  --mint:#5cf2c2;
+  --amber:#ffd073;
+  --rose:#ff7a9e;
+  --radius-xl:24px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-card:0 20px 50px rgba(3,5,14,.55);
+  --font-display:"Space Grotesk","Noto Sans Thai","Leelawadee UI",sans-serif;
+  --font-body:"Noto Sans Thai","Leelawadee UI","Sukhumvit Set","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 75% 580px at 82% -6%,rgba(120,86,255,.28),transparent 68%),
+    radial-gradient(ellipse 65% 480px at 10% 18%,rgba(55,232,255,.14),transparent 65%),
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,44px 44px,44px 44px,auto;
+  color:var(--text);
+  font:400 16px/1.7 var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Sticky Top Navigation */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(7,9,19,.8);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(130,148,205,.16);
+}
+.topbar-inner{
+  width:min(980px,94%);
+  margin:0 auto;
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:700 15px/1.2 var(--font-display);
+  letter-spacing:-.02em;
+  color:var(--text);
+  white-space:nowrap;
+}
+.brand:hover{text-decoration:none}
+.brand-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  box-shadow:0 0 14px rgba(90,232,255,.75);
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:2px 0;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  font:600 13px/1.4 var(--font-body);
+  color:var(--muted);
+  border:1px solid transparent;
+  white-space:nowrap;
+  transition:color .2s,background .2s,border-color .2s;
+}
+.nav-pill:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
+.nav-pill.is-active{
+  color:var(--text);
+  background:rgba(90,232,255,.12);
+  border-color:rgba(90,232,255,.35);
+}
+.nav-pill .pill-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(174,184,212,.35);
+  transition:background .2s,box-shadow .2s;
+}
+.nav-pill.has-data .pill-dot{
+  background:var(--mint);
+  box-shadow:0 0 8px rgba(92,242,194,.75);
+}
+.nav-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.progress-badge{
+  font:600 12px/1.3 var(--font-body);
+  color:var(--cyan);
+  background:rgba(90,232,255,.1);
+  border:1px solid rgba(90,232,255,.25);
+  padding:5px 11px;
+  border-radius:999px;
+}
+.scroll-track{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2px;
+  background:rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.scroll-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  transition:width .08s linear;
+}
+
+/* Main Container */
+main{
+  width:min(960px,94%);
+  margin:0 auto;
+  padding:34px 0 88px;
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  isolation:isolate;
+  padding:16px 8px 34px;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);
+  align-items:center;
+  gap:24px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:700 12px/1.5 var(--font-display);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  background:rgba(90,232,255,.08);
+  border:1px solid rgba(90,232,255,.24);
+  padding:5px 12px;
+  border-radius:999px;
+}
+.hero h1{
+  font:700 clamp(40px,6.8vw,74px)/1.05 var(--font-display);
+  letter-spacing:-.045em;
+  margin:16px 0 14px;
+}
+.hero h1 span{
+  background:linear-gradient(120deg,#9bf4ff 0%,#b89eff 55%,#d8b4ff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-lead{
+  margin:0 0 22px;
+  color:var(--muted);
+  font-size:17px;
+  max-width:56ch;
+}
+.step-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 22px;
+}
+.step-pill{
+  font-size:13px;
+  color:#d7dff7;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(130,148,205,.2);
+  padding:5px 12px;
+  border-radius:999px;
+}
+.step-pill b{color:var(--cyan);font-family:var(--font-display);margin-right:4px}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.orb-wrap{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+}
+.orb-svg{
+  width:min(320px,100%);
+  height:auto;
+  filter:drop-shadow(0 18px 42px rgba(88,125,255,.28));
+  transition:transform .25s ease-out;
+}
+.orb-ring-spin{
+  transform-origin:160px 140px;
+  animation:orbFloat 9s ease-in-out infinite;
+}
+.orb-star{
+  transform-origin:center;
+  animation:twinkle 3.8s ease-in-out infinite;
+}
+.orb-star:last-of-type{animation-delay:1.7s}
+@keyframes orbFloat{
+  0%,100%{transform:rotate(-28deg) translateY(0)}
+  50%{transform:rotate(-22deg) translateY(-5px)}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.92}
+  50%{opacity:.4}
+}
+
+/* Guide Drawer */
+.guide-panel{
+  background:linear-gradient(135deg,rgba(23,29,56,.92),rgba(13,18,35,.92));
+  border:1px solid rgba(134,238,255,.28);
+  border-radius:var(--radius-lg);
+  padding:20px 24px;
+  margin:0 0 22px;
+}
+.guide-panel[hidden]{display:none}
+.guide-panel h3{margin:0 0 12px;font-size:17px;color:var(--cyan)}
+.guide-steps{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.guide-steps li{
+  background:rgba(7,10,22,.6);
+  border:1px solid rgba(130,148,205,.18);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:14px;
+  color:var(--muted);
+}
+.guide-steps strong{
+  display:block;
+  color:var(--text);
+  margin-bottom:4px;
+  font-size:14px;
+}
+
+/* Cards / Form Sections */
+.card,footer.studio-footer{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:clamp(20px,3.6vw,34px);
+  margin:0 0 20px;
+  box-shadow:var(--shadow-card);
+  position:relative;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 28px auto 28px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(155,244,255,.32),rgba(184,158,255,.28),transparent);
+  pointer-events:none;
+}
+.section-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+.section-tag{
+  display:inline-block;
+  font:700 12px/1.5 var(--font-display);
+  letter-spacing:.16em;
+  color:var(--cyan);
+  margin-bottom:4px;
+}
+.card h2,.studio-footer h2{
+  margin:0;
+  font-size:clamp(22px,3vw,28px);
+  line-height:1.3;
+  letter-spacing:-.015em;
+}
+.section-desc{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:15px;
+}
+.section-count{
+  flex-shrink:0;
+  font:600 12px/1.4 var(--font-body);
+  color:var(--subtle);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(130,148,205,.18);
+  padding:5px 11px;
+  border-radius:999px;
+}
+.section-count.filled{
+  color:var(--mint);
+  border-color:rgba(92,242,194,.32);
+  background:rgba(92,242,194,.08);
+}
+
+/* Form Grid & Controls */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 20px;
+}
+.wide{grid-column:1/-1}
+.field{display:flex;flex-direction:column}
+.field-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-weight:600;
+  font-size:15px;
+  color:#eef2ff;
+  margin-bottom:7px;
+}
+.opt-tag{
+  font-weight:500;
+  font-size:12px;
+  color:var(--subtle);
+}
+input[type="text"],input[type="email"],input[type="url"],textarea{
+  width:100%;
+  padding:12px 14px;
+  border-radius:var(--radius-md);
+  border:1px solid rgba(130,148,205,.28);
+  background:var(--bg-input);
+  color:var(--text);
+  font:400 15.5px/1.65 var(--font-body);
+  transition:border-color .18s,box-shadow .18s,background .18s;
+  resize:vertical;
+}
+input::placeholder,textarea::placeholder{color:#7885a8}
+input:hover,textarea:hover{border-color:rgba(145,168,235,.48)}
+input:focus,textarea:focus{
+  outline:none;
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(90,232,255,.16);
+  background:#0b1022;
+}
+.field-hint{
+  margin-top:6px;
+  font-size:13px;
+  color:var(--subtle);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.field-hint.warn{color:var(--amber)}
+.fix-link-btn{
+  padding:3px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,208,115,.45);
+  background:rgba(255,208,115,.12);
+  color:var(--amber);
+  font:600 12px/1.4 var(--font-body);
+  cursor:pointer;
+}
+.fix-link-btn:hover{background:rgba(255,208,115,.22)}
+
+/* Chips */
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:10px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(130,148,205,.28);
+  background:rgba(255,255,255,.03);
+  color:#cfd7f0;
+  font:500 13px/1.45 var(--font-body);
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.chip:hover{
+  border-color:rgba(90,232,255,.5);
+  color:var(--text);
+  background:rgba(90,232,255,.09);
+}
+.chip.is-selected{
+  border-color:var(--cyan);
+  background:rgba(90,232,255,.16);
+  color:#e9fcff;
+  box-shadow:0 0 0 1px rgba(90,232,255,.25) inset;
+}
+
+/* Dynamic Portfolio Item Cards */
+.work-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.work-item{
+  background:rgba(8,12,25,.72);
+  border:1px solid rgba(130,148,205,.24);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  transition:border-color .2s;
+}
+.work-item:focus-within{border-color:rgba(90,232,255,.45)}
+.work-item-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.work-item-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:15.5px;
+}
+.work-badge{
+  font:600 11.5px/1.3 var(--font-body);
+  padding:3px 10px;
+  border-radius:999px;
+  background:linear-gradient(120deg,rgba(90,232,255,.18),rgba(166,133,255,.22));
+  border:1px solid rgba(90,232,255,.35);
+  color:#d9faff;
+}
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 14px;
+}
+.work-item label{
+  display:flex;
+  flex-direction:column;
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--muted);
+  gap:5px;
+}
+.work-item input{
+  padding:10px 12px;
+  font-size:14.5px;
+}
+.work-footer{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* Theme Preset Cards */
+.preset-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;
+  margin-bottom:20px;
+}
+.preset-card{
+  text-align:left;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid rgba(130,148,205,.24);
+  background:rgba(8,12,26,.72);
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+  font-family:var(--font-body);
+}
+.preset-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(155,244,255,.5);
+  background:rgba(16,22,44,.9);
+}
+.preset-card.is-active{
+  border-color:var(--cyan);
+  background:linear-gradient(145deg,rgba(90,232,255,.14),rgba(166,133,255,.14));
+  box-shadow:0 0 0 1px rgba(90,232,255,.3) inset,0 10px 24px rgba(0,0,0,.28);
+}
+.swatches{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:9px;
+}
+.swatch{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);
+}
+.preset-name{
+  display:block;
+  font:700 13.5px/1.35 var(--font-display);
+  color:var(--text);
+}
+.preset-sub{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px;
+  line-height:1.45;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:999px;
+  padding:11px 20px;
+  font:600 15px/1.4 var(--font-body);
+  cursor:pointer;
+  border:1px solid rgba(130,148,205,.32);
+  background:rgba(32,38,68,.85);
+  color:var(--text);
+  transition:transform .14s,filter .16s,background .16s,border-color .16s,box-shadow .16s;
+}
+.btn:hover{filter:brightness(1.1);border-color:rgba(166,133,255,.6)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.chip:focus-visible,.preset-card:focus-visible,.nav-pill:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:2px;
+}
+.btn-primary{
+  border-color:transparent;
+  background:linear-gradient(120deg,#62ecff 0%,#83d8ff 48%,#b196ff 100%);
+  color:#061124;
+  font-weight:700;
+  box-shadow:0 8px 26px rgba(90,232,255,.28);
+}
+.btn-primary:hover{box-shadow:0 10px 32px rgba(90,232,255,.42)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(130,148,205,.25);
+  color:#d7dff7;
+  padding:9px 16px;
+  font-size:14px;
+}
+.btn-danger-ghost{
+  background:rgba(255,122,158,.08);
+  border-color:rgba(255,122,158,.28);
+  color:#ffb3c7;
+  padding:6px 12px;
+  font-size:13px;
+}
+.btn-danger-ghost:hover{background:rgba(255,122,158,.18);border-color:rgba(255,122,158,.55)}
+.btn-sm{padding:8px 15px;font-size:13.5px}
+
+/* Footer / Output Studio */
+footer.studio-footer{
+  border-color:rgba(134,116,214,.48);
+  background:linear-gradient(135deg,rgba(31,26,64,.92),rgba(13,20,40,.94));
+}
+.readiness-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0 20px;
+}
+.ready-item{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:13.5px;
+  background:rgba(7,10,22,.55);
+  border:1px solid rgba(130,148,205,.24);
+  color:var(--muted);
+}
+.ready-item.is-done{
+  color:#c8ffeb;
+  border-color:rgba(92,242,194,.38);
+  background:rgba(92,242,194,.09);
+}
+.action-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+#status{
+  display:block;
+  min-height:24px;
+  margin-top:12px;
+  font-size:14.5px;
+  font-weight:500;
+  color:var(--cyan);
+}
+.preview-box{
+  margin-top:18px;
+  border-top:1px solid rgba(130,148,205,.2);
+  padding-top:16px;
+}
+.preview-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.tab-group{
+  display:inline-flex;
+  background:rgba(7,10,22,.7);
+  border:1px solid rgba(130,148,205,.22);
+  border-radius:999px;
+  padding:3px;
+}
+.tab-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:600 13px/1.4 var(--font-body);
+  padding:6px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .16s;
+}
+.tab-btn.is-active{
+  background:rgba(90,232,255,.18);
+  color:var(--text);
+}
+.preview-stats{
+  font-size:13px;
+  color:var(--subtle);
+}
+#preview{
+  font:400 14px/1.68 var(--font-body);
+  min-height:260px;
+  background:#070a16;
+  color:#e6ecff;
+  border-color:rgba(130,148,205,.28);
+}
+
+.privacy-note{
+  margin:14px 0 0;
+  text-align:center;
+  font-size:13.5px;
+  color:var(--subtle);
+}
+
+/* Floating Toast */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,18px);
+  z-index:60;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 18px;
+  border-radius:999px;
+  background:rgba(12,18,38,.96);
+  border:1px solid rgba(90,232,255,.45);
+  color:var(--text);
+  font-size:14px;
+  font-weight:500;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.toast.is-visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,0);
+}
+.toast-undo{
+  border:1px solid rgba(90,232,255,.45);
+  background:rgba(90,232,255,.16);
+  color:var(--cyan);
+  border-radius:999px;
+  padding:4px 11px;
+  font:600 12.5px/1.3 var(--font-body);
+  cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:10px}
+  .orb-wrap{order:-1;max-width:170px;margin:0 auto -10px}
+  .guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-meta{display:none}
+}
+@media(max-width:640px){
+  main{padding-top:20px}
+  .grid,.work-grid,.guide-steps{grid-template-columns:1fr}
+  .action-row .btn{width:100%}
+  .hero-actions .btn{flex:1 1 auto}
+  .section-head{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb-ring-spin,.orb-star{animation:none}
+  *{transition-duration:.01ms!important}
+}
 </style>
-<main>
-<header><small>CANVA CODE &nbsp; / &nbsp; PROMPT BUILDER</small>
-<svg viewBox="0 0 320 280" aria-hidden="true">
-<defs><radialGradient id="ball" cx=".32" cy=".22" r=".78"><stop stop-color="#e3ffff"/><stop offset=".22" stop-color="#76d6fc"/><stop offset=".55" stop-color="#9273ff"/><stop offset=".9" stop-color="#281357"/><stop offset="1" stop-color="#7851da"/></radialGradient></defs>
-<g transform="rotate(-30 160 140)" stroke="#9e89ff" fill="none">
-<ellipse cx="160" cy="140" rx="157" ry="41"/><ellipse cx="160" cy="140" rx="135" ry="54"/><circle cx="160" cy="140" r="85" fill="url(#ball)" stroke="none"/>
-<path d="M3 140a157 41 0 0 0 314 0" stroke="#93f6ff" stroke-width="2"/><path d="M25 140a135 54 0 0 0 270 0" stroke="#d7c7ff"/><circle cx="252" cy="173" r="7" fill="#ccffff"/></g><path fill="#fff" d="M65 40l4 16 15 4-15 4-4 16-4-16-15-4 15-4zM275 178l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/></svg>
-<h1>Portfolio<br><span>Studio</span></h1>
-<p>กรอกข้อมูลของคุณ แล้วกดคัดลอก Prompt ท้ายหน้าเพื่อนำไปวางใน Canva AI / Canva Code ได้เลย คำสั่งออกแบบและแอนิเมชันรวมไว้ให้แล้ว</p></header>
-%%FORM%%
-<footer><small>READY TO CREATE</small><h2>นำไปใช้ใน Canva</h2>
-<p>ตรวจชื่อและลิงก์ในตัวอย่างก่อนคัดลอก รูปจริงให้แนบแยกใน Canva หรือใส่ภายหลัง แบบฟอร์มนี้ไม่ได้ส่งข้อมูลหรือบันทึกคำตอบอัตโนมัติ</p>
-<nav><button id="copy">คัดลอก Prompt ทั้งหมด</button><button id="save">บันทึกเป็นไฟล์ .txt</button></nav>
-<output id="status" role="status"></output>
-<details id="details"><summary>ดู Prompt พร้อมคำสั่งตกแต่ง</summary><textarea id="preview" readonly rows="14" aria-label="ตัวอย่าง Prompt"></textarea></details></footer>
-<aside>ส่งไฟล์ HTML ต้นฉบับให้เพื่อนกรอกได้ แต่ละคนจะเริ่มด้วยแบบฟอร์มเปล่า</aside>
+</head>
+<body>
+
+<header class="topbar" aria-label="แถบนำทางหลัก">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Portfolio Studio</a>
+    <nav class="nav-links" aria-label="ข้ามไปยังส่วนต่าง ๆ">
+      <a class="nav-pill is-active" href="#sec-home" data-nav="sec-home"><span class="pill-dot"></span>01 Home</a>
+      <a class="nav-pill" href="#sec-about" data-nav="sec-about"><span class="pill-dot"></span>02 About</a>
+      <a class="nav-pill" href="#sec-work" data-nav="sec-work"><span class="pill-dot"></span>03 Work</a>
+      <a class="nav-pill" href="#sec-contact" data-nav="sec-contact"><span class="pill-dot"></span>04 Contact</a>
+      <a class="nav-pill" href="#sec-style" data-nav="sec-style"><span class="pill-dot"></span>✦ Style</a>
+      <a class="nav-pill" href="#sec-output" data-nav="sec-output">Prompt</a>
+    </nav>
+    <div class="nav-meta">
+      <span class="progress-badge" id="progressBadge">กรอกแล้ว 0 ช่อง</span>
+    </div>
+  </div>
+  <div class="scroll-track" aria-hidden="true"><div class="scroll-bar" id="scrollBar"></div></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="แนะนำเครื่องมือ">
+    <div>
+      <span class="eyebrow">CANVA AI / CANVA CODE &nbsp;•&nbsp; PROMPT BUILDER</span>
+      <h1>Portfolio<br><span>Studio</span></h1>
+      <p class="hero-lead">กรอกข้อมูลจริงของคุณให้ครบ แล้วกดคัดลอก Prompt ท้ายหน้าไปวางใน <strong>Canva AI / Canva Code</strong> ได้ทันที คำสั่งจัดวาง ดีไซน์ และแอนิเมชันพร้อมใช้งานรวมไว้ให้ครบแล้ว</p>
+      <div class="step-pills" aria-label="ขั้นตอนใช้งาน">
+        <span class="step-pill"><b>01</b>กรอกข้อมูลจริง</span>
+        <span class="step-pill"><b>02</b>เลือกสไตล์ที่ชอบ</span>
+        <span class="step-pill"><b>03</b>คัดลอกวางใน Canva</span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="btnStart">เริ่มกรอกข้อมูล</button>
+        <button type="button" class="btn btn-ghost" id="btnSample">ลองใส่ข้อมูลตัวอย่าง</button>
+        <button type="button" class="btn btn-ghost" id="btnGuide" aria-expanded="false" aria-controls="guidePanel">วิธีใช้ใน Canva</button>
+        <button type="button" class="btn btn-ghost" id="btnClear">ล้างข้อมูล</button>
+      </div>
+    </div>
+    <div class="orb-wrap" aria-hidden="true">
+      <svg class="orb-svg" id="heroOrb" viewBox="0 0 320 280">
+        <defs>
+          <radialGradient id="ball" cx=".32" cy=".22" r=".78">
+            <stop stop-color="#e8ffff"/>
+            <stop offset=".22" stop-color="#6ae4ff"/>
+            <stop offset=".55" stop-color="#9674ff"/>
+            <stop offset=".88" stop-color="#251357"/>
+            <stop offset="1" stop-color="#7c56e0"/>
+          </radialGradient>
+          <linearGradient id="ringCyan" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#7ef5ff"/>
+            <stop offset="1" stop-color="#a888ff"/>
+          </linearGradient>
+        </defs>
+        <g class="orb-ring-spin" stroke="#9e89ff" fill="none">
+          <ellipse cx="160" cy="140" rx="154" ry="42" stroke-opacity=".6"/>
+          <ellipse cx="160" cy="140" rx="132" ry="56" stroke-opacity=".45"/>
+          <circle cx="160" cy="140" r="82" fill="url(#ball)" stroke="none"/>
+          <path d="M6 140a154 42 0 0 0 308 0" stroke="url(#ringCyan)" stroke-width="2.4"/>
+          <path d="M28 140a132 56 0 0 0 264 0" stroke="#dfd2ff" stroke-opacity=".85"/>
+          <circle cx="250" cy="173" r="6.5" fill="#d9ffff"/>
+        </g>
+        <path class="orb-star" fill="#ffffff" d="M62 42l4 15 15 4-15 4-4 15-4-15-15-4 15-4z"/>
+        <path class="orb-star" fill="#9cf5ff" d="M274 178l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+      </svg>
+    </div>
+  </section>
+
+  <aside class="guide-panel" id="guidePanel" hidden>
+    <h3>วิธีนำ Prompt ไปสร้างเว็บ Portfolio ใน Canva</h3>
+    <ol class="guide-steps">
+      <li><strong>1. กรอกเฉพาะข้อมูลจริง</strong>ช่องไหนยังไม่มีให้เว้นว่างไว้ได้เลย ระบบจะข้ามช่องว่างให้อัตโนมัติ ไม่ให้ AI แต่งข้อมูลเอง</li>
+      <li><strong>2. กดคัดลอก Prompt</strong>กดปุ่ม “คัดลอก Prompt ทั้งหมด” ท้ายหน้า หรือบันทึกเป็นไฟล์ .txt เก็บไว้ใช้ภายหลัง</li>
+      <li><strong>3. วางใน Canva AI / Code</strong>เปิด Canva เลือก Canva AI หรือ Canva Code แล้ววาง Prompt ที่คัดลอกลงในช่องคำสั่ง</li>
+      <li><strong>4. แนบรูปและตรวจลิงก์</strong>แนบรูปประจำตัวหรือรูปผลงานจริงใน Canva (หรือใส่ทีหลัง) แล้วทดสอบปุ่มและลิงก์ทุกจุด</li>
+    </ol>
+  </aside>
+
+  <form id="portfolioForm" novalidate autocomplete="off">
+    <!-- 01 HOME -->
+    <section class="card" id="sec-home" data-section="home">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">01 &nbsp;/&nbsp; HOME</span>
+          <h2>หน้าแรก</h2>
+          <p class="section-desc">เลือกชื่อและภาพที่อยากให้คนเห็นเป็นอย่างแรกเมื่อเปิดเว็บไซต์</p>
+        </div>
+        <span class="section-count" data-count="home">0 / 4 ช่อง</span>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="field-label" for="f-fullname">ชื่อ–นามสกุลที่ต้องการแสดง</label>
+          <input id="f-fullname" type="text" data-key="fullname" placeholder="เช่น ณัฐพล วัฒนกุล">
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-nickname">ชื่อภาษาอังกฤษหรือชื่อเล่น <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-nickname" type="text" data-key="nickname" placeholder="เช่น Nattapon (นัท)">
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-slogan">คำทักทายหรือสโลแกน <span class="opt-tag">เว้นว่างให้ AI เขียนได้</span></label>
+          <input id="f-slogan" type="text" data-key="slogan" placeholder="เช่น เล่าเรื่องด้วยภาพ ตัดต่อ และงานออกแบบ">
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-portrait">รูปประจำตัวและตำแหน่งที่ต้องการ <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-portrait" type="text" data-key="portrait" placeholder="เช่น รูปชุดนักเรียน ชิดขวา หรือเว้นกรอบ 4:5 ไว้ใส่เอง">
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ABOUT ME -->
+    <section class="card" id="sec-about" data-section="about">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">02 &nbsp;/&nbsp; ABOUT ME</span>
+          <h2>แนะนำตัว</h2>
+          <p class="section-desc">เขียนเป็นข้อสั้น ๆ ได้เลย เพื่อให้ Canva AI ช่วยเรียบเรียงเป็นภาษาที่อ่านลื่นไหล</p>
+        </div>
+        <span class="section-count" data-count="about">0 / 4 ช่อง</span>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="field-label" for="f-school">โรงเรียนและระดับชั้น</label>
+          <input id="f-school" type="text" data-key="school" placeholder="เช่น โรงเรียนเตรียมอุดมศึกษา ม.5">
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-program">แผนการเรียน <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-program" type="text" data-key="program" placeholder="เช่น วิทย์–คณิต, ศิลป์–ภาษา, ศิลป์–คำนวณ">
+        </div>
+        <div class="field wide">
+          <label class="field-label" for="f-interests">สิ่งที่สนใจ งานอดิเรก หรือลักษณะเด่น</label>
+          <textarea id="f-interests" rows="2" data-key="interests" placeholder="เช่น ชอบถ่ายภาพ ตัดต่อวิดีโอสั้น และออกแบบสื่อประชาสัมพันธ์ให้ชมรม"></textarea>
+        </div>
+        <div class="field wide">
+          <label class="field-label" for="f-goals">เป้าหมายในอนาคต</label>
+          <textarea id="f-goals" rows="2" data-key="goals" placeholder="เช่น อยากศึกษาต่อคณะนิเทศศาสตร์ หรือพัฒนาทักษะด้าน UX/UI และโปรดักชัน"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 WORK & SKILLS -->
+    <section class="card" id="sec-work" data-section="work">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">03 &nbsp;/&nbsp; WORK &amp; SKILLS</span>
+          <h2>ผลงานและทักษะ</h2>
+          <p class="section-desc">เลือกทักษะที่ใช้จริง และเพิ่มผลงานหรือกิจกรรมที่ภูมิใจได้ตามจำนวนจริง (ผลงานที่ 1 จะแสดงเป็นภาพเด่นขนาดใหญ่)</p>
+        </div>
+        <span class="section-count" data-count="work">ยังไม่ได้กรอก</span>
+      </div>
+      <div class="grid">
+        <div class="field wide">
+          <label class="field-label" for="f-skills">ทักษะและโปรแกรมที่ใช้ <span class="opt-tag">กดเลือกเพิ่มด้านล่างหรือพิมพ์เอง</span></label>
+          <textarea id="f-skills" rows="2" data-key="skills" placeholder="เช่น Canva, CapCut, Procreate, การถ่ายภาพ, การนำเสนองาน"></textarea>
+          <div class="chip-row" id="skillChips" aria-label="เลือกทักษะยอดนิยม"></div>
+        </div>
+
+        <!-- <div class="field wide">
+          <div class="field-label">
+            <span>ผลงานหรือกิจกรรม</span>
+            <span class="opt-tag" id="workLimitNote">ใส่ได้สูงสุด 8 ผลงาน • ช่องไหนไม่มีเว้นว่างได้</span>
+          </div>
+          <div class="work-list" id="workList"></div>
+          <div class="work-footer">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnAddWork">+ เพิ่มผลงานหรือกิจกรรม</button>
+          </div>
+        </div> -->
+
+        <div class="field wide">
+          <label class="field-label" for="f-awards">รางวัลหรือเกียรติบัตร <span class="opt-tag">ไม่บังคับ</span></label>
+          <textarea id="f-awards" rows="2" data-key="awards" placeholder="เช่น รางวัลรองชนะเลิศอันดับ 1 การประกวดหนังสั้นระดับเขตพื้นที่การศึกษา ปี 2568"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CONTACT -->
+    <section class="card" id="sec-contact" data-section="contact">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">04 &nbsp;/&nbsp; CONTACT</span>
+          <h2>ช่องทางติดต่อ</h2>
+          <p class="section-desc">ใส่อย่างน้อยหนึ่งช่องทางที่อนุญาตให้เผยแพร่ และตรวจสอบลิงก์ให้ถูกต้องก่อนนำไปใช้</p>
+        </div>
+        <span class="section-count" data-count="contact">0 / 4 ช่อง</span>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="field-label" for="f-email">อีเมลสำหรับติดต่อ</label>
+          <input id="f-email" type="email" data-key="email" placeholder="name@example.com">
+          <div class="field-hint" id="hint-email"></div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-instagram">Instagram <span class="opt-tag">ลิงก์เต็ม</span></label>
+          <input id="f-instagram" type="url" data-key="instagram" placeholder="https://instagram.com/username">
+          <div class="field-hint" id="hint-instagram"></div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-facebook">Facebook <span class="opt-tag">ลิงก์เต็ม</span></label>
+          <input id="f-facebook" type="url" data-key="facebook" placeholder="https://facebook.com/username">
+          <div class="field-hint" id="hint-facebook"></div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-other-contact">LINE หรือช่องทางอื่น <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-other-contact" type="text" data-key="otherContact" placeholder="เช่น GitHub: https://github.com/username หรือ LINE: https://line.me/ti/p/...">
+        </div>
+      </div>
+    </section>
+
+    <!-- ✦ ART DIRECTION -->
+    <section class="card" id="sec-style" data-section="style">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">✦ &nbsp;/&nbsp; ART DIRECTION</span>
+          <h2>เลือกสไตล์และบรรยากาศ</h2>
+          <p class="section-desc">เว้นว่างได้ (ไม่ใช่ส่วนเพิ่มบนเว็บ) ธีมเริ่มต้นคือฉากมืด แสงฟ้า–ม่วง และวงแหวนสามมิติ หรือเลือกพรีเซ็ตด้านล่างได้เลย</p>
+        </div>
+        <span class="section-count" data-count="style">ใช้ค่าเริ่มต้น</span>
+      </div>
+
+      <div class="preset-grid" id="presetGrid" role="group" aria-label="ธีมสีสำเร็จรูป"></div>
+
+      <div class="grid">
+        <div class="field">
+          <label class="field-label" for="f-colors">สีที่ชอบและสีที่อยากเลี่ยง <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-colors" type="text" data-key="colors" placeholder="เช่น ชอบดำ–แดง เลี่ยงสีชมพู">
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-language">ภาษาที่ใช้บนเว็บ <span class="opt-tag">ไม่บังคับ</span></label>
+          <input id="f-language" type="text" data-key="language" placeholder="ค่าเริ่มต้นเป็นภาษาไทย ใช้ชื่อเมนูอังกฤษ">
+          <div class="chip-row" id="langChips" aria-label="เลือกภาษาด่วน"></div>
+        </div>
+        <div class="field wide">
+          <label class="field-label" for="f-mood">บรรยากาศและเอฟเฟกต์ที่อยากได้ <span class="opt-tag">กดเลือกเพิ่มหรือพิมพ์เอง</span></label>
+          <textarea id="f-mood" rows="2" data-key="mood" placeholder="เช่น อวกาศ มีดาวตกและแสงวิ่งตามเมาส์ หรือเรียบหรู สบายตา"></textarea>
+          <div class="chip-row" id="effectChips" aria-label="เลือกเอฟเฟกต์"></div>
+        </div>
+        <div class="field wide">
+          <label class="field-label" for="f-extra">รายละเอียดเพิ่มเติม <span class="opt-tag">ไม่บังคับ</span></label>
+          <textarea id="f-extra" rows="2" data-key="extra" placeholder="เช่น สิ่งที่อยากเน้น ตำแหน่งรูป หรือสิ่งที่ไม่ต้องการให้มีบนเว็บ"></textarea>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <!-- OUTPUT STUDIO -->
+  <footer class="studio-footer" id="sec-output">
+    <span class="section-tag">READY TO CREATE</span>
+    <h2>คัดลอก Prompt ไปใช้ใน Canva</h2>
+    <p class="section-desc">ตรวจสอบชื่อและลิงก์ในตัวอย่างด้านล่างก่อนคัดลอก รูปจริงให้แนบแยกใน Canva หรือใส่ภายหลังได้</p>
+
+    <div class="readiness-bar" id="readinessBar" aria-label="ความพร้อมของข้อมูล">
+      <span class="ready-item" id="ready-name">○ ชื่อ–นามสกุล (แนะนำให้กรอก)</span>
+      <span class="ready-item" id="ready-work">○ ทักษะหรือผลงาน</span>
+      <span class="ready-item" id="ready-contact">○ ช่องทางติดต่อ</span>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn btn-primary" id="btnCopy">คัดลอก Prompt ทั้งหมด</button>
+      <button type="button" class="btn" id="btnSave">บันทึกเป็นไฟล์ .txt</button>
+      <button type="button" class="btn btn-ghost" id="btnTogglePreview" aria-expanded="true" aria-controls="previewBox">ซ่อนตัวอย่าง Prompt</button>
+    </div>
+
+    <output id="status" role="status" aria-live="polite"></output>
+
+    <div class="preview-box" id="previewBox">
+      <div class="preview-toolbar">
+        <div class="tab-group" role="tablist" aria-label="โหมดดูตัวอย่าง Prompt">
+          <button type="button" class="tab-btn is-active" id="tabFull" role="tab" aria-selected="true">Prompt ฉบับเต็ม (พร้อมคำสั่งออกแบบ)</button>
+          <button type="button" class="tab-btn" id="tabData" role="tab" aria-selected="false">เฉพาะข้อมูลที่กรอก</button>
+        </div>
+        <span class="preview-stats" id="previewStats">0 ตัวอักษร</span>
+      </div>
+      <textarea id="preview" readonly rows="15" aria-label="ตัวอย่าง Prompt ที่สร้างขึ้น"></textarea>
+    </div>
+
+    <p class="privacy-note">แบบฟอร์มนี้ทำงานบนเครื่องของคุณทั้งหมด ไม่มีการส่งข้อมูลหรือบันทึกคำตอบอัตโนมัติ — ส่งไฟล์ HTML นี้ให้เพื่อนกรอกต่อได้ทันที โดยแต่ละคนจะเริ่มด้วยแบบฟอร์มเปล่า</p>
+  </footer>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button type="button" class="toast-undo" id="toastUndo" hidden>เลิกทำ</button>
+</div>
+
 <script>
-const start=%%START%%, ending=%%END%%
-const el=id=>document.getElementById(id)
-const preview=el('preview')
-function generate(){
- const parts=[start]
- for(const s of document.querySelectorAll('section')){
-  const rows=[]
-  for(const field of s.querySelectorAll('[data-label]')){
-   const v=field.value.trim()
-   if(v)rows.push(field.dataset.label+' — '+v)
+/* PROMPT_SPEC_START */
+const PROMPT_SPEC = {
+  start: 'สร้างเว็บไซต์ Portfolio นักเรียนแบบหน้าเดียวใน Canva Code ให้เลื่อนดูและกดใช้งานได้จริง ใช้ข้อมูลด้านล่างเป็นเนื้อหา แล้วทำตามคำสั่งออกแบบท้ายข้อความ',
+  sections: [
+    {
+      id: 'home',
+      title: 'ส่วนที่ 1  หน้าแรก / HOME',
+      fields: [
+        { key: 'fullname', label: 'ชื่อ–นามสกุลที่ต้องการแสดง' },
+        { key: 'nickname', label: 'ชื่อภาษาอังกฤษหรือชื่อเล่น' },
+        { key: 'slogan', label: 'คำทักทายหรือสโลแกน' },
+        { key: 'portrait', label: 'รูปประจำตัวและตำแหน่งที่ต้องการ' }
+      ]
+    },
+    {
+      id: 'about',
+      title: 'ส่วนที่ 2  แนะนำตัว / ABOUT ME',
+      fields: [
+        { key: 'school', label: 'โรงเรียนและระดับชั้น' },
+        { key: 'program', label: 'แผนการเรียน' },
+        { key: 'interests', label: 'สิ่งที่สนใจ งานอดิเรก หรือลักษณะเด่น' },
+        { key: 'goals', label: 'เป้าหมายในอนาคต' }
+      ]
+    },
+    {
+      id: 'work',
+      title: 'ส่วนที่ 3  ผลงานและทักษะ / WORK & SKILLS',
+      fields: [
+        { key: 'skills', label: 'ทักษะและโปรแกรมที่ใช้' },
+        { key: 'work_1', label: 'ผลงานหรือกิจกรรมที่ 1', dynamic: true },
+        { key: 'work_2', label: 'ผลงานหรือกิจกรรมที่ 2', dynamic: true },
+        { key: 'work_3', label: 'ผลงานหรือกิจกรรมที่ 3', dynamic: true },
+        { key: 'awards', label: 'รางวัลหรือเกียรติบัตร' }
+      ]
+    },
+    {
+      id: 'contact',
+      title: 'ส่วนที่ 4  ช่องทางติดต่อ / CONTACT',
+      fields: [
+        { key: 'email', label: 'อีเมลสำหรับติดต่อ' },
+        { key: 'instagram', label: 'Instagram' },
+        { key: 'facebook', label: 'Facebook' },
+        { key: 'otherContact', label: 'LINE หรือช่องทางอื่น' }
+      ]
+    },
+    {
+      id: 'style',
+      title: 'ตัวเลือกการตกแต่ง (ไม่ใช่ส่วนเพิ่มบนเว็บ)',
+      fields: [
+        { key: 'colors', label: 'สีที่ชอบและสีที่อยากเลี่ยง' },
+        { key: 'mood', label: 'บรรยากาศและเอฟเฟกต์ที่อยากได้' },
+        { key: 'language', label: 'ภาษาที่ใช้บนเว็บ' },
+        { key: 'extra', label: 'รายละเอียดเพิ่มเติม' }
+      ]
+    }
+  ],
+  ending: `คำสั่งออกแบบสำหรับ Canva AI
+
+สร้างเพียง 4 ส่วนตามลำดับ Home, About Me, Portfolio & Skills และ Contact โดยใช้ตัวเลือกสไตล์เป็นแนวทางตกแต่งเท่านั้น ใช้ภาษาไทยที่อ่านเป็นธรรมชาติและเมนูภาษาอังกฤษ เว้นแต่ผู้กรอกระบุภาษาอื่น เรียบเรียงให้กระชับในมุมมองเจ้าของผลงาน รักษาชื่อและลิงก์ตามต้นฉบับ ข้ามช่องว่างและวงเล็บสำหรับกรอก ห้ามสร้างประวัติ คะแนนทักษะ รางวัล รูปบุคคล หรือช่องทางติดต่อขึ้นเอง
+
+ทิศทางภาพ
+ใช้สีและบรรยากาศที่ผู้กรอกเลือกก่อน หากเว้นว่างให้ใช้สไตล์ Cinematic Futuristic ฉากสีดำอมคราม #080B18 ตัวอักษรขาวนวล #F4F7FF แสงฟ้า #37E8FF และม่วง #9866FF ใช้หัวข้ออังกฤษ Space Grotesk และข้อความไทย Noto Sans Thai หรือฟอนต์ใกล้เคียง เว้นระยะให้สระและวรรณยุกต์ไม่ถูกตัด ใช้วงแหวนแสงเป็นลวดลายต่อเนื่องทั้งหน้า จำกัดแสงเรืองไว้ที่รูป ขอบ และปุ่ม เพื่อให้ข้อความอ่านง่าย
+
+01  HOME
+เปิดเต็มจอ วางชื่อขนาดใหญ่ฝั่งซ้าย รูปสุภาพโดดเด่นฝั่งขวาหรือตามที่ระบุ ถ้ายังไม่มีรูปให้เว้นกรอบแนวตั้ง 4:5 สำหรับใส่ภายหลัง ใช้สโลแกนที่ให้มา ถ้าเว้นว่างให้เขียนคำทักทายหนึ่งบรรทัดจากข้อมูลจริง ใส่ปุ่ม “ดูผลงาน” และ “ติดต่อฉัน” ให้เลื่อนไปยังส่วนที่ตรงกัน
+ออกแบบจังหวะเปิดประมาณ 1.5 วินาที เริ่มจากอนุภาคแสงรวมเป็นวงแหวนเอียงสามมิติหลังรูป จากนั้นเผยชื่อทีละคำด้วยแถบแสงกวาดจากซ้ายไปขวา แล้วเลื่อนรูปขึ้นเบา ๆ พร้อมขอบแสง ปิดจังหวะด้วยปุ่มปรากฏตามกัน ให้เนื้อหาใช้งานได้ทันที วงแหวนหมุนช้าและขยับตามเมาส์เล็กน้อย
+
+02  ABOUT ME
+แสดงโรงเรียนและชั้นให้เห็นชัด เขียนแนะนำตัว 2–4 ประโยคตามข้อมูลที่มี ใช้เส้นแสงลากตามการเลื่อนเพื่อเชื่อมสิ่งที่สนใจไปสู่เป้าหมายในอนาคต ให้แต่ละข้อความค่อย ๆ ปรากฏห่างกัน 100 มิลลิวินาที
+
+03  PORTFOLIO & SKILLS
+ให้ผลงานแรกเป็นภาพเด่นขนาดใหญ่ ตามด้วยผลงานอื่นตามจำนวนจริง แสดงชื่อ บทบาท และผลลัพธ์ ใช้ป้ายสั้น ๆ ระบุทักษะและเครื่องมือ ถ้ามีแต่ทักษะให้จัดแสดงทักษะเป็นหลัก เมื่อชี้การ์ดให้เอียงตามเมาส์ไม่เกิน 5 องศาและมีแสงไล่ตามขอบ กดหรือแตะเพื่อเปิดรายละเอียด รูป และลิงก์ผลงานที่มีจริง ปิดได้ด้วยปุ่ม × หรือ Escape หากไม่มีไฟล์ภาพให้ใช้กรอบภาพที่เปลี่ยนได้
+
+04  CONTACT
+รวมเส้นแสงเป็นวงรอบข้อความ “มาทำความรู้จักกัน” แสดงปุ่มไอคอนพร้อมชื่อแต่ละช่องทาง ใช้ mailto: สำหรับอีเมลและลิงก์เต็มตามที่กรอกสำหรับโซเชียล เปิดลิงก์ภายนอกในแท็บใหม่ ซ่อนปุ่มที่ไม่มีข้อมูล ถ้ายังไม่มีช่องทางใดให้เว้นพื้นที่สำหรับเติมภายหลัง จบด้วยชื่อเจ้าของผลงานและปุ่มกลับขึ้นด้านบน
+
+การใช้งาน
+ทำเมนูกระจกโปร่งแสงติดด้านบน ไฮไลต์ส่วนที่กำลังอ่าน พร้อมเส้นแสดงระยะการเลื่อน มือถือจัดเป็นคอลัมน์เดียว ปุ่มแตะง่าย ปิดเอฟเฟกต์ตามเมาส์และลดจำนวนอนุภาค รองรับการลดการเคลื่อนไหวของอุปกรณ์ หากเอฟเฟกต์ 3D ทำไม่ได้ให้ใช้วงรีซ้อนกันและไล่สีแทน ตรวจให้เมนู ปุ่ม และลิงก์ทำงานได้ ไม่มีข้อความล้นหรือถูกเมนูบัง และไม่แสดงคำสั่งหรือคำถามบนเว็บ`
+};
+/* PROMPT_SPEC_END */
+
+(function () {
+  // const MAX_WORKS = 8;
+  // const SKILL_SUGGESTIONS = [
+  //   'Canva', 'CapCut', 'Procreate', 'Figma', 'Adobe Photoshop',
+  //   'Premiere Pro', 'Lightroom', 'Blender', 'HTML / CSS / JS',
+  //   'Python', 'ถ่ายภาพ', 'ตัดต่อวิดีโอ', 'การนำเสนองาน'
+  // ];
+  const EFFECT_SUGGESTIONS = [
+    'วงแหวนแสงสามมิติ', 'อนุภาคแสงและดาวตก', 'การ์ดเอียงตามเมาส์ 3D',
+    'เส้นแสงลากตามการเลื่อน', 'โหมดเรียบหรู ลดแอนิเมชัน'
+  ];
+  const LANG_OPTIONS = [
+    { label: 'ไทย + เมนูอังกฤษ (ค่าเริ่มต้น)', value: '' },
+    { label: 'ภาษาไทยทั้งหมด', value: 'ใช้ภาษาไทยทั้งหมด ทั้งเนื้อหาและเมนู' },
+    { label: 'ภาษาอังกฤษทั้งหมด', value: 'ใช้ภาษาอังกฤษทั้งหมด (English only)' }
+  ];
+  const THEME_PRESETS = [
+    {
+      id: 'futuristic',
+      name: 'Cinematic Futuristic',
+      sub: 'ค่าเริ่มต้น • ดำอมคราม ฟ้า–ม่วง',
+      swatches: ['#080B18', '#37E8FF', '#9866FF'],
+      colors: '',
+      mood: ''
+    },
+    {
+      id: 'editorial',
+      name: 'Minimal Editorial',
+      sub: 'ขาวนวล สะอาดตา สไตล์นิตยสาร',
+      swatches: ['#FAF9F6', '#14161A', '#2563EB'],
+      colors: 'พื้นหลังขาวนวล #FAF9F6 ตัวอักษรดำถ่าน #14161A เน้นสีน้ำเงินโคบอลต์ #2563EB เลี่ยงสีสะท้อนแสง',
+      mood: 'เรียบหรู สบายตา สไตล์นิตยสารสมัยใหม่ เว้นพื้นที่ว่างโปร่ง แอนิเมชันนุ่มนวลไม่หวือหวา'
+    },
+    {
+      id: 'cyber',
+      name: 'Cyber Neon Studio',
+      sub: 'ดำสนิท เขียวมินต์ & ชมพูนีออน',
+      swatches: ['#07070C', '#00F5A0', '#FF3B9A'],
+      colors: 'พื้นหลังดำสนิท #07070C เน้นเขียวมินต์ #00F5A0 และชมพูนีออน #FF3B9A',
+      mood: 'ทันสมัยสไตล์สตูดิโอดิจิทัล มีขอบเรืองแสงและการ์ดเอียงตามเมาส์ 3D'
+    },
+    {
+      id: 'warm',
+      name: 'Warm Creative',
+      sub: 'ครีมอบอุ่น ส้มอิฐ & เขียวมะกอก',
+      swatches: ['#FBF6EE', '#E06D3B', '#4E6B53'],
+      colors: 'พื้นหลังครีมอบอุ่น #FBF6EE ตัวอักษรน้ำตาลเข้ม #231A14 เน้นส้มอิฐ #E06D3B และเขียวมะกอก #4E6B53',
+      mood: 'อบอุ่น เป็นกันเอง มีความเป็นงานคราฟต์สร้างสรรค์ โค้งมน อ่านง่าย'
+    },
+    {
+      id: 'academic',
+      name: 'Royal Academic',
+      sub: 'น้ำเงินเข้ม ทองแชมเปญ สุขุม',
+      swatches: ['#0A1428', '#E5C17B', '#F8F7F2'],
+      colors: 'พื้นหลังน้ำเงินกรมท่าเข้ม #0A1428 ตัวอักษรขาวงาช้าง #F8F7F2 เน้นทองแชมเปญ #E5C17B',
+      mood: 'สุขุม น่าเชื่อถือ หรูหราแบบพอร์ตวิชาการ เส้นแสงสีทองบางคมชัด'
+    }
+  ];
+
+  const SAMPLE_DATA = {
+    fields: {
+      fullname: 'ณัฐพล วัฒนกุล',
+      nickname: 'Nattapon (นัท)',
+      slogan: 'เล่าเรื่องด้วยภาพ วิดีโอ และงานออกแบบที่สื่อสารได้จริง',
+      portrait: 'รูปชุดนักเรียนยิ้มสุภาพ ชิดขวา เว้นขอบแสงบาง ๆ (ถ้ายังไม่มีให้เว้นกรอบแนวตั้ง 4:5)',
+      school: 'โรงเรียนสาธิตมหาวิทยาลัย ม.5',
+      program: 'ศิลป์–คำนวณ',
+      interests: 'สนใจการถ่ายภาพ การตัดต่อวิดีโอสั้น และการออกแบบสื่อประชาสัมพันธ์ให้ชมรมสื่อสารมวลชนของโรงเรียน ชอบทดลองมุมกล้องและเล่าเรื่องให้เข้าใจง่ายในเวลาไม่เกิน 1 นาที',
+      goals: 'ต้องการศึกษาต่อคณะนิเทศศาสตร์ สาขาภาพยนตร์และสื่อดิจิทัล และพัฒนาทักษะด้าน Production กับ Motion Design เพื่อสร้างสรรค์งานสื่อที่มีคุณภาพ',
+      skills: 'Canva, CapCut, Adobe Photoshop, Lightroom, ถ่ายภาพ, ตัดต่อวิดีโอ, การนำเสนองาน',
+      awards: 'รางวัลรองชนะเลิศอันดับ 1 การประกวดหนังสั้นเยาวชนระดับเขตพื้นที่การศึกษา ปี 2568 • เกียรติบัตรคณะกรรมการฝ่ายสื่อประชาสัมพันธ์งาน Open House โรงเรียน ปี 2567',
+      email: 'nattapon.portfolio@example.com',
+      instagram: 'https://instagram.com/nattapon.frames',
+      facebook: '',
+      otherContact: 'YouTube: https://youtube.com/@nattaponframes',
+      colors: '',
+      mood: 'วงแหวนแสงสามมิติ, การ์ดเอียงตามเมาส์ 3D',
+      language: '',
+      extra: 'เน้นให้ภาพผลงานดูโดดเด่น อ่านง่ายบนมือถือ ไม่ใส่คะแนนทักษะแบบเปอร์เซ็นต์'
+    },
+    works: [
+      {
+        title: 'หนังสั้น “เสียงจากห้องสมุด”',
+        role: 'ผู้กำกับภาพและตัดต่อหลัก',
+        tools: 'กล้อง Mirrorless, CapCut, Lightroom',
+        result: 'ได้รับรางวัลรองชนะเลิศอันดับ 1 ระดับเขตพื้นที่ฯ และมียอดรับชมในงานโรงเรียนกว่า 1,200 ครั้ง',
+        link: 'เว้นกรอบภาพแนวนอน 16:9 สำหรับใส่ภาพโปสเตอร์หนังสั้น'
+      },
+      {
+        title: 'ชุดสื่อประชาสัมพันธ์งาน Open House โรงเรียน',
+        role: 'ออกแบบโปสเตอร์และเทมเพลตโพสต์โซเชียล',
+        tools: 'Canva, Adobe Photoshop',
+        result: 'ผลิตสื่อครบ 12 ชิ้นตามกำหนด ช่วยเพิ่มผู้ลงทะเบียนเข้าร่วมงานเพิ่มขึ้น 35% จากปีก่อน',
+        link: ''
+      },
+      {
+        title: 'คลิปสรุปบรรยากาศกีฬาสีประจำปี (Aftermovie 60 วินาที)',
+        role: 'ถ่ายทำและตัดต่อจังหวะประกอบดนตรี',
+        tools: 'CapCut, โทรศัพท์มือถือและกิมบอล',
+        result: 'ฝึกการวางลำดับภาพแบบกระชับและการทำงานแข่งกับเวลาให้เสร็จภายในคืนเดียวหลังจบงาน',
+        link: ''
+      }
+    ]
+  };
+
+  const el = id => document.getElementById(id);
+  const preview = el('preview');
+  const statusEl = el('status');
+  const workList = el('workList');
+  let works = [emptyWork(), emptyWork()];
+  let previewMode = 'full';
+  let activePreset = 'futuristic';
+  let lastClearedSnapshot = null;
+  let toastTimer = null;
+
+  function emptyWork() {
+    return { title: '', role: '', tools: '', result: '', link: '' };
   }
-  if(rows.length)parts.push(s.dataset.title+'\n'+rows.join('\n'))
- }
- parts.push(ending)
- preview.value=parts.join('\n\n')
- return preview.value
-}
-document.addEventListener('input',()=>{el('status').textContent='';generate()})
-window.addEventListener('pageshow',generate)
-generate()
-el('copy').onclick=async()=>{
- const text=generate()
- try{await navigator.clipboard.writeText(text)}
- catch{
-  el('details').open=true
-  preview.focus();preview.select()
-  try{if(!document.execCommand('copy'))throw Error()}catch{
-   el('status').textContent='เลือกข้อความให้แล้ว กดคัดลอก หรือกด Ctrl+C ได้เลย';return
+
+  function getFieldEl(key) {
+    return document.querySelector('[data-key="' + key + '"]');
   }
- }
- el('status').textContent='คัดลอกแล้ว นำไปวางใน Canva ได้เลย'
-}
-el('save').onclick=()=>{
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob(['\ufeff',generate()],{type:'text/plain;charset=utf-8'}))
- a.download='My-Portfolio-Prompt.txt'
- document.body.appendChild(a);a.click();a.remove()
- setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
-</script></html>
+
+  function getFieldVal(key) {
+    const node = getFieldEl(key);
+    return node ? node.value.trim() : '';
+  }
+
+  function setFieldVal(key, val) {
+    const node = getFieldEl(key);
+    if (node) node.value = val || '';
+  }
+
+  function formatWorkItem(w) {
+    const segments = [];
+    if (w.title.trim()) segments.push('ชื่อ: ' + w.title.trim());
+    if (w.role.trim()) segments.push('บทบาท: ' + w.role.trim());
+    if (w.tools.trim()) segments.push('เครื่องมือ: ' + w.tools.trim());
+    if (w.result.trim()) segments.push('ผลลัพธ์: ' + w.result.trim());
+    if (w.link.trim()) segments.push('รูป/ลิงก์: ' + w.link.trim());
+    return segments.join(' | ');
+  }
+
+  function hasWorkData(w) {
+    return Boolean(w.title.trim() || w.role.trim() || w.tools.trim() || w.result.trim() || w.link.trim());
+  }
+
+  function renderWorkList() {
+    workList.innerHTML = '';
+    works.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'work-item';
+      card.dataset.workIndex = String(index);
+
+      const head = document.createElement('div');
+      head.className = 'work-item-head';
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'work-item-title';
+      const numSpan = document.createElement('span');
+      numSpan.textContent = 'ผลงานหรือกิจกรรมที่ ' + (index + 1);
+      titleWrap.appendChild(numSpan);
+
+      if (index === 0) {
+        const badge = document.createElement('span');
+        badge.className = 'work-badge';
+        badge.textContent = 'ผลงานเด่น • ภาพใหญ่';
+        titleWrap.appendChild(badge);
+      }
+      head.appendChild(titleWrap);
+
+      if (works.length > 1) {
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn-danger-ghost';
+        rm.textContent = 'ลบรายการนี้';
+        rm.setAttribute('aria-label', 'ลบผลงานหรือกิจกรรมที่ ' + (index + 1));
+        rm.onclick = () => {
+          works.splice(index, 1);
+          renderWorkList();
+          syncAll();
+        };
+        head.appendChild(rm);
+      }
+      card.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'work-grid';
+
+      const defs = [
+        { prop: 'title', label: 'ชื่อผลงาน / กิจกรรม', ph: 'เช่น หนังสั้น “เสียงจากห้องสมุด” หรือ โปสเตอร์งานโรงเรียน' },
+        { prop: 'role', label: 'สิ่งที่ทำเอง / บทบาท', ph: 'เช่น ออกแบบหลัก, ตัดต่อวิดีโอ, เขียนโค้ดหน้าเว็บ' },
+        { prop: 'tools', label: 'เครื่องมือ / โปรแกรมที่ใช้', ph: 'เช่น Canva, CapCut, Figma, Procreate' },
+        { prop: 'link', label: 'รูปภาพหรือลิงก์ผลงาน (ถ้ามี)', ph: 'เช่น https://… หรือ เว้นกรอบภาพ 16:9 ไว้ใส่เอง' },
+        { prop: 'result', label: 'ผลลัพธ์หรือสิ่งที่เรียนรู้', ph: 'เช่น ได้รับรางวัล, มีผู้เข้าชม, หรือทักษะที่ได้พัฒนา', wide: true }
+      ];
+
+      defs.forEach(def => {
+        const lbl = document.createElement('label');
+        if (def.wide) lbl.className = 'wide';
+        lbl.textContent = def.label;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = item[def.prop] || '';
+        inp.placeholder = def.ph;
+        inp.dataset.workProp = def.prop;
+        inp.addEventListener('input', () => {
+          works[index][def.prop] = inp.value;
+          statusEl.textContent = '';
+          syncAll();
+        });
+        lbl.appendChild(inp);
+        grid.appendChild(lbl);
+      });
+
+      card.appendChild(grid);
+      workList.appendChild(card);
+    });
+
+    const addBtn = el('btnAddWork');
+    addBtn.disabled = works.length >= MAX_WORKS;
+    addBtn.textContent = works.length >= MAX_WORKS
+      ? 'เพิ่มครบสูงสุด ' + MAX_WORKS + ' ผลงานแล้ว'
+      : '+ เพิ่มผลงานหรือกิจกรรม (' + works.length + '/' + MAX_WORKS + ')';
+  }
+
+  function splitCsv(text) {
+    return text.split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  function toggleCsvToken(inputEl, token) {
+    const items = splitCsv(inputEl.value);
+    const idx = items.findIndex(x => x.toLowerCase() === token.toLowerCase());
+    if (idx >= 0) {
+      items.splice(idx, 1);
+    } else {
+      items.push(token);
+    }
+    inputEl.value = items.join(', ');
+    statusEl.textContent = '';
+    syncAll();
+  }
+
+  function renderChips() {
+    const skillContainer = el('skillChips');
+    skillContainer.innerHTML = '';
+    SKILL_SUGGESTIONS.forEach(skill => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = '+ ' + skill;
+      btn.dataset.token = skill;
+      btn.onclick = () => toggleCsvToken(el('f-skills'), skill);
+      skillContainer.appendChild(btn);
+    });
+
+    const effectContainer = el('effectChips');
+    effectContainer.innerHTML = '';
+    EFFECT_SUGGESTIONS.forEach(effect => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = '+ ' + effect;
+      btn.dataset.token = effect;
+      btn.onclick = () => toggleCsvToken(el('f-mood'), effect);
+      effectContainer.appendChild(btn);
+    });
+
+    const langContainer = el('langChips');
+    langContainer.innerHTML = '';
+    LANG_OPTIONS.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = opt.label;
+      btn.dataset.langVal = opt.value;
+      btn.onclick = () => {
+        el('f-language').value = opt.value;
+        statusEl.textContent = '';
+        syncAll();
+      };
+      langContainer.appendChild(btn);
+    });
+  }
+
+  function renderPresets() {
+    const grid = el('presetGrid');
+    grid.innerHTML = '';
+    THEME_PRESETS.forEach(preset => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-card' + (preset.id === activePreset ? ' is-active' : '');
+      btn.dataset.presetId = preset.id;
+
+      const swWrap = document.createElement('div');
+      swWrap.className = 'swatches';
+      preset.swatches.forEach(hex => {
+        const dot = document.createElement('span');
+        dot.className = 'swatch';
+        dot.style.background = hex;
+        swWrap.appendChild(dot);
+      });
+
+      const name = document.createElement('span');
+      name.className = 'preset-name';
+      name.textContent = preset.name;
+
+      const sub = document.createElement('span');
+      sub.className = 'preset-sub';
+      sub.textContent = preset.sub;
+
+      btn.appendChild(swWrap);
+      btn.appendChild(name);
+      btn.appendChild(sub);
+
+      btn.onclick = () => {
+        activePreset = preset.id;
+        el('f-colors').value = preset.colors;
+        el('f-mood').value = preset.mood;
+        statusEl.textContent = '';
+        syncAll();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function syncChipStates() {
+    const skillSet = new Set(splitCsv(el('f-skills').value).map(s => s.toLowerCase()));
+    el('skillChips').querySelectorAll('.chip').forEach(btn => {
+      const selected = skillSet.has(btn.dataset.token.toLowerCase());
+      btn.classList.toggle('is-selected', selected);
+      btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
+    });
+
+    const moodSet = new Set(splitCsv(el('f-mood').value).map(s => s.toLowerCase()));
+    el('effectChips').querySelectorAll('.chip').forEach(btn => {
+      const selected = moodSet.has(btn.dataset.token.toLowerCase());
+      btn.classList.toggle('is-selected', selected);
+      btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
+    });
+
+    const langVal = el('f-language').value.trim();
+    el('langChips').querySelectorAll('.chip').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.langVal === langVal);
+    });
+
+    const curColors = el('f-colors').value.trim();
+    const curMood = el('f-mood').value.trim();
+    const matched = THEME_PRESETS.find(p => p.colors === curColors && (p.mood === curMood || (p.id === 'futuristic' && curColors === '')));
+    activePreset = matched ? matched.id : '';
+    el('presetGrid').querySelectorAll('.preset-card').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.presetId === activePreset);
+    });
+  }
+
+  function validateContacts() {
+    const emailVal = getFieldVal('email');
+    const emailHint = el('hint-email');
+    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      emailHint.className = 'field-hint warn';
+      emailHint.textContent = 'ตรวจสอบรูปแบบอีเมลอีกครั้ง เช่น name@example.com';
+    } else {
+      emailHint.className = 'field-hint';
+      emailHint.textContent = '';
+    }
+
+    [
+      { key: 'instagram', hintId: 'hint-instagram', base: 'https://instagram.com/' },
+      { key: 'facebook', hintId: 'hint-facebook', base: 'https://facebook.com/' }
+    ].forEach(({ key, hintId, base }) => {
+      const val = getFieldVal(key);
+      const hint = el(hintId);
+      hint.innerHTML = '';
+      if (val && !/^https?:\/\//i.test(val)) {
+        hint.className = 'field-hint warn';
+        const msg = document.createElement('span');
+        msg.textContent = 'แนะนำให้ใส่ลิงก์เต็มขึ้นต้นด้วย https://';
+        const fix = document.createElement('button');
+        fix.type = 'button';
+        fix.className = 'fix-link-btn';
+        fix.textContent = 'เติม https:// ให้อัตโนมัติ';
+        fix.onclick = () => {
+          const trimmed = val.trim();
+          const hasAt = trimmed.startsWith('@');
+          const cleaned = trimmed.replace(/^@+/, '').trim();
+          const looksLikeDomain = !hasAt && /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|me|io|co|th|gg|tv|app|dev)(?:\/|$)/i.test(cleaned);
+          const fixed = looksLikeDomain ? 'https://' + cleaned : base + cleaned;
+          setFieldVal(key, fixed);
+          syncAll();
+        };
+        hint.appendChild(msg);
+        hint.appendChild(fix);
+      } else {
+        hint.className = 'field-hint';
+      }
+    });
+  }
+
+  function buildDataSections() {
+    const blocks = [];
+    for (const sec of PROMPT_SPEC.sections) {
+      const rows = [];
+      if (sec.id === 'work') {
+        const skills = getFieldVal('skills');
+        if (skills) rows.push('ทักษะและโปรแกรมที่ใช้ — ' + skills);
+        let workNum = 0;
+        for (const w of works) {
+          const formatted = formatWorkItem(w);
+          if (formatted) {
+            workNum += 1;
+            rows.push('ผลงานหรือกิจกรรมที่ ' + workNum + ' — ' + formatted);
+          }
+        }
+        const awards = getFieldVal('awards');
+        if (awards) rows.push('รางวัลหรือเกียรติบัตร — ' + awards);
+      } else {
+        for (const field of sec.fields) {
+          const val = getFieldVal(field.key);
+          if (val) rows.push(field.label + ' — ' + val);
+        }
+      }
+      if (rows.length) {
+        blocks.push(sec.title + '\n' + rows.join('\n'));
+      }
+    }
+    return blocks;
+  }
+
+  function generateFullPrompt() {
+    const parts = [PROMPT_SPEC.start, ...buildDataSections(), PROMPT_SPEC.ending];
+    return parts.join('\n\n');
+  }
+
+  function generateDataOnly() {
+    const blocks = buildDataSections();
+    if (!blocks.length) {
+      return 'ยังไม่ได้กรอกข้อมูลในแบบฟอร์ม — เมื่อกรอกข้อมูล ข้อมูลของคุณจะแสดงสรุปที่นี่ทันที';
+    }
+    return blocks.join('\n\n');
+  }
+
+  function updateCountsAndReadiness() {
+    const sectionCounts = {
+      home: ['fullname', 'nickname', 'slogan', 'portrait'].filter(k => getFieldVal(k)).length,
+      about: ['school', 'program', 'interests', 'goals'].filter(k => getFieldVal(k)).length,
+      work: (getFieldVal('skills') ? 1 : 0) + works.filter(hasWorkData).length + (getFieldVal('awards') ? 1 : 0),
+      contact: ['email', 'instagram', 'facebook', 'otherContact'].filter(k => getFieldVal(k)).length,
+      style: ['colors', 'mood', 'language', 'extra'].filter(k => getFieldVal(k)).length
+    };
+
+    const totalFilled = Object.values(sectionCounts).reduce((a, b) => a + b, 0);
+    el('progressBadge').textContent = 'กรอกแล้ว ' + totalFilled + ' รายการ';
+
+    const updateBadge = (name, count, text) => {
+      const badge = document.querySelector('[data-count="' + name + '"]');
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle('filled', count > 0);
+      }
+      const navPill = document.querySelector('[data-nav="sec-' + name + '"]');
+      if (navPill) navPill.classList.toggle('has-data', count > 0);
+    };
+
+    updateBadge('home', sectionCounts.home, sectionCounts.home + ' / 4 ช่อง');
+    updateBadge('about', sectionCounts.about, sectionCounts.about + ' / 4 ช่อง');
+    updateBadge('work', sectionCounts.work, sectionCounts.work > 0 ? 'กรอกแล้ว ' + sectionCounts.work + ' รายการ' : 'ยังไม่ได้กรอก');
+    updateBadge('contact', sectionCounts.contact, sectionCounts.contact + ' / 4 ช่อง');
+    updateBadge('style', sectionCounts.style, sectionCounts.style > 0 ? 'ปรับแต่ง ' + sectionCounts.style + ' ช่อง' : 'ใช้ค่าเริ่มต้น');
+
+    const hasName = Boolean(getFieldVal('fullname') || getFieldVal('nickname'));
+    const hasWork = sectionCounts.work > 0;
+    const hasContact = sectionCounts.contact > 0;
+
+    const setReady = (id, ok, doneLabel, todoLabel) => {
+      const node = el(id);
+      node.classList.toggle('is-done', ok);
+      node.textContent = (ok ? '✓ ' : '○ ') + (ok ? doneLabel : todoLabel);
+    };
+    setReady('ready-name', hasName, 'กรอกชื่อแล้ว', 'ชื่อ–นามสกุล (แนะนำให้กรอก)');
+    setReady('ready-work', hasWork, 'มีทักษะ/ผลงานแล้ว', 'ทักษะหรือผลงาน');
+    setReady('ready-contact', hasContact, 'มีช่องทางติดต่อแล้ว', 'ช่องทางติดต่อ');
+  }
+
+  function updatePreview() {
+    const fullText = generateFullPrompt();
+    const displayText = previewMode === 'full' ? fullText : generateDataOnly();
+    preview.value = displayText;
+    const lines = displayText.split('\n').length;
+    el('previewStats').textContent = displayText.length.toLocaleString('th-TH') + ' ตัวอักษร • ' + lines + ' บรรทัด';
+    return fullText;
+  }
+
+  function syncAll() {
+    syncChipStates();
+    validateContacts();
+    updateCountsAndReadiness();
+    return updatePreview();
+  }
+
+  function showToast(message, allowUndo) {
+    el('toastText').textContent = message;
+    const undoBtn = el('toastUndo');
+    undoBtn.hidden = !allowUndo;
+    const toast = el('toast');
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), allowUndo ? 6500 : 3200);
+  }
+
+  function captureSnapshot() {
+    const fields = {};
+    document.querySelectorAll('[data-key]').forEach(node => {
+      fields[node.dataset.key] = node.value;
+    });
+    return {
+      fields,
+      works: works.map(w => ({ ...w }))
+    };
+  }
+
+  function restoreSnapshot(snap) {
+    if (!snap) return;
+    Object.entries(snap.fields).forEach(([k, v]) => setFieldVal(k, v));
+    works = snap.works.length ? snap.works.map(w => ({ ...w })) : [emptyWork(), emptyWork()];
+    renderWorkList();
+    syncAll();
+  }
+
+  function buildDownloadFilename() {
+    const raw = (getFieldVal('fullname') || getFieldVal('nickname') || '').trim();
+    const clean = raw
+      .replace(/[\\/:*?"<>|]+/g, '')
+      .replace(/\s+/g, '-')
+      .slice(0, 40);
+    return clean ? 'Portfolio-Prompt-' + clean + '.txt' : 'My-Portfolio-Prompt.txt';
+  }
+
+  // Event Bindings
+  el('portfolioForm').addEventListener('input', e => {
+    if (e.target && e.target.dataset && e.target.dataset.key) {
+      statusEl.textContent = '';
+      syncAll();
+    }
+  });
+
+  el('btnStart').onclick = () => {
+    el('sec-home').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => el('f-fullname').focus(), 260);
+  };
+
+  el('btnAddWork').onclick = () => {
+    if (works.length >= MAX_WORKS) return;
+    works.push(emptyWork());
+    renderWorkList();
+    syncAll();
+    const lastCard = workList.lastElementChild;
+    const firstInput = lastCard && lastCard.querySelector('input');
+    if (firstInput) firstInput.focus();
+  };
+
+  el('btnGuide').onclick = () => {
+    const panel = el('guidePanel');
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    el('btnGuide').setAttribute('aria-expanded', String(willOpen));
+  };
+
+  el('btnSample').onclick = () => {
+    lastClearedSnapshot = captureSnapshot();
+    restoreSnapshot(SAMPLE_DATA);
+    statusEl.textContent = 'ใส่ข้อมูลตัวอย่างให้แล้ว — ลองแก้ไขหรือเลื่อนลงไปดูตัวอย่าง Prompt ด้านล่างได้เลย';
+    showToast('ใส่ข้อมูลตัวอย่างเรียบร้อย', true);
+  };
+
+  el('btnClear').onclick = () => {
+    lastClearedSnapshot = captureSnapshot();
+    document.querySelectorAll('[data-key]').forEach(node => { node.value = ''; });
+    works = [emptyWork(), emptyWork()];
+    activePreset = 'futuristic';
+    renderWorkList();
+    syncAll();
+    statusEl.textContent = 'ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว';
+    showToast('ล้างข้อมูลทั้งหมดแล้ว', true);
+  };
+
+  el('toastUndo').onclick = () => {
+    if (!lastClearedSnapshot) return;
+    const snap = lastClearedSnapshot;
+    lastClearedSnapshot = null;
+    restoreSnapshot(snap);
+    el('toast').classList.remove('is-visible');
+    statusEl.textContent = 'กู้คืนข้อมูลก่อนหน้าเรียบร้อยแล้ว';
+  };
+
+  el('tabFull').onclick = () => {
+    previewMode = 'full';
+    el('tabFull').classList.add('is-active');
+    el('tabFull').setAttribute('aria-selected', 'true');
+    el('tabData').classList.remove('is-active');
+    el('tabData').setAttribute('aria-selected', 'false');
+    updatePreview();
+  };
+
+  el('tabData').onclick = () => {
+    previewMode = 'data';
+    el('tabData').classList.add('is-active');
+    el('tabData').setAttribute('aria-selected', 'true');
+    el('tabFull').classList.remove('is-active');
+    el('tabFull').setAttribute('aria-selected', 'false');
+    updatePreview();
+  };
+
+  el('btnTogglePreview').onclick = () => {
+    const box = el('previewBox');
+    const willShow = box.hidden;
+    box.hidden = !willShow;
+    el('btnTogglePreview').setAttribute('aria-expanded', String(willShow));
+    el('btnTogglePreview').textContent = willShow ? 'ซ่อนตัวอย่าง Prompt' : 'แสดงตัวอย่าง Prompt';
+  };
+
+  el('btnCopy').onclick = async () => {
+    const fullText = syncAll();
+    try {
+      await navigator.clipboard.writeText(fullText);
+    } catch {
+      el('previewBox').hidden = false;
+      el('btnTogglePreview').setAttribute('aria-expanded', 'true');
+      el('btnTogglePreview').textContent = 'ซ่อนตัวอย่าง Prompt';
+      if (previewMode !== 'full') {
+        previewMode = 'full';
+        el('tabFull').classList.add('is-active');
+        el('tabData').classList.remove('is-active');
+        updatePreview();
+      }
+      preview.focus();
+      preview.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('copy-failed');
+      } catch {
+        statusEl.textContent = 'เลือกข้อความทั้งหมดให้แล้ว กด Ctrl+C (หรือ Cmd+C) เพื่อคัดลอกได้เลย';
+        return;
+      }
+    }
+    const btn = el('btnCopy');
+    const oldLabel = btn.textContent;
+    btn.textContent = '✓ คัดลอกแล้ว นำไปวางใน Canva ได้เลย';
+    statusEl.textContent = 'คัดลอก Prompt ทั้งหมดแล้ว นำไปวางใน Canva AI / Canva Code ได้เลย';
+    showToast('คัดลอก Prompt เรียบร้อยแล้ว', false);
+    setTimeout(() => { btn.textContent = oldLabel; }, 2200);
+  };
+
+  el('btnSave').onclick = () => {
+    const text = syncAll().replace(/\r?\n/g, '\r\n');
+    const blob = new Blob(['\ufeff', text], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    const filename = buildDownloadFilename();
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    statusEl.textContent = 'บันทึกไฟล์ ' + filename + ' เรียบร้อยแล้ว';
+    showToast('ดาวน์โหลด ' + filename + ' แล้ว', false);
+  };
+
+  // Scroll Progress & Active Section Highlight
+  function updateScrollBar() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    const bar = el('scrollBar');
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateScrollBar, { passive: true });
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const navMap = new Map();
+    document.querySelectorAll('.nav-pill[data-nav]').forEach(p => navMap.set(p.dataset.nav, p));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navMap.forEach(p => p.classList.remove('is-active'));
+          const active = navMap.get(entry.target.id);
+          if (active) active.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    ['sec-home', 'sec-about', 'sec-work', 'sec-contact', 'sec-style', 'sec-output'].forEach(id => {
+      const sec = el(id);
+      if (sec) io.observe(sec);
+    });
+  }
+
+  // Subtle Hero Orb Pointer Parallax (Desktop + non-reduced-motion only)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (!reduceMotion && finePointer) {
+    const orb = el('heroOrb');
+    window.addEventListener('mousemove', e => {
+      if (!orb || window.scrollY > 500) return;
+      const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+      const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+      orb.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+    }, { passive: true });
+  }
+
+  // Initialize
+  renderChips();
+  renderPresets();
+  renderWorkList();
+  syncAll();
+  updateScrollBar();
+  window.addEventListener('pageshow', () => { syncAll(); updateScrollBar(); });
+
+  // Expose lightweight hooks for automated testing without polluting UX
+  window.__PORTFOLIO_STUDIO__ = {
+    PROMPT_SPEC,
+    generateFullPrompt,
+    generateDataOnly,
+    syncAll,
+    getWorks: () => works,
+    addWork: () => el('btnAddWork').click()
+  };
+})();
+</script>
+</body>
+</html>
