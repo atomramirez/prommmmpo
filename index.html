@@ -55,7 +55,7 @@ a:hover{text-decoration:underline}
   position:sticky;
   top:0;
   z-index:40;
-  background:rgba(7,9,19,.8);
+  background:rgba(7,9,19,.82);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(130,148,205,.16);
@@ -159,7 +159,7 @@ a:hover{text-decoration:underline}
 main{
   width:min(960px,94%);
   margin:0 auto;
-  padding:34px 0 88px;
+  padding:34px 0 96px;
 }
 
 /* Hero */
@@ -459,12 +459,14 @@ input:focus,textarea:focus{
   align-items:center;
   justify-content:space-between;
   gap:10px;
+  flex-wrap:wrap;
   margin-bottom:14px;
 }
 .work-item-title{
   display:flex;
   align-items:center;
   gap:10px;
+  flex-wrap:wrap;
   font-weight:700;
   font-size:15.5px;
 }
@@ -476,6 +478,32 @@ input:focus,textarea:focus{
   border:1px solid rgba(90,232,255,.35);
   color:#d9faff;
 }
+.work-item-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  height:32px;
+  padding:0 9px;
+  border-radius:999px;
+  border:1px solid rgba(130,148,205,.28);
+  background:rgba(255,255,255,.04);
+  color:#cfd7f0;
+  font:600 13px/1 var(--font-body);
+  cursor:pointer;
+  transition:all .15s;
+}
+.icon-btn:hover:not(:disabled){
+  border-color:rgba(90,232,255,.55);
+  color:var(--text);
+  background:rgba(90,232,255,.12);
+}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
 .work-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -568,11 +596,13 @@ input:focus,textarea:focus{
   border:1px solid rgba(130,148,205,.32);
   background:rgba(32,38,68,.85);
   color:var(--text);
+  text-decoration:none;
   transition:transform .14s,filter .16s,background .16s,border-color .16s,box-shadow .16s;
 }
-.btn:hover{filter:brightness(1.1);border-color:rgba(166,133,255,.6)}
+.btn:hover{filter:brightness(1.1);border-color:rgba(166,133,255,.6);text-decoration:none}
 .btn:active{transform:translateY(1px)}
-.btn:focus-visible,.chip:focus-visible,.preset-card:focus-visible,.nav-pill:focus-visible{
+.btn:disabled{opacity:.48;cursor:not-allowed;filter:none}
+.btn:focus-visible,.chip:focus-visible,.preset-card:focus-visible,.nav-pill:focus-visible,.icon-btn:focus-visible,.tab-btn:focus-visible{
   outline:2px solid var(--cyan);
   outline-offset:2px;
 }
@@ -606,19 +636,49 @@ footer.studio-footer{
   border-color:rgba(134,116,214,.48);
   background:linear-gradient(135deg,rgba(31,26,64,.92),rgba(13,20,40,.94));
 }
+.readiness-wrap{
+  margin:14px 0 20px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(7,10,22,.48);
+  border:1px solid rgba(130,148,205,.2);
+}
+.readiness-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.readiness-top strong{color:var(--text)}
+.readiness-meter{
+  height:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.readiness-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--mint));
+  transition:width .25s ease;
+}
 .readiness-bar{
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
-  margin:14px 0 20px;
+  gap:8px;
 }
 .ready-item{
   display:inline-flex;
   align-items:center;
-  gap:7px;
-  padding:6px 13px;
+  gap:6px;
+  padding:5px 12px;
   border-radius:999px;
-  font-size:13.5px;
+  font-size:13px;
   background:rgba(7,10,22,.55);
   border:1px solid rgba(130,148,205,.24);
   color:var(--muted);
@@ -631,8 +691,20 @@ footer.studio-footer{
 .action-row{
   display:flex;
   flex-wrap:wrap;
-  gap:12px;
+  gap:10px;
   align-items:center;
+}
+.draft-row{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.draft-label{
+  font-size:13px;
+  color:var(--subtle);
+  margin-right:4px;
 }
 #status{
   display:block;
@@ -647,20 +719,23 @@ footer.studio-footer{
   border-top:1px solid rgba(130,148,205,.2);
   padding-top:16px;
 }
+.preview-box[hidden]{display:none}
 .preview-toolbar{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 .tab-group{
   display:inline-flex;
+  flex-wrap:wrap;
   background:rgba(7,10,22,.7);
   border:1px solid rgba(130,148,205,.22);
   border-radius:999px;
   padding:3px;
+  gap:2px;
 }
 .tab-btn{
   border:0;
@@ -687,13 +762,155 @@ footer.studio-footer{
   color:#e6ecff;
   border-color:rgba(130,148,205,.28);
 }
+#preview[hidden]{display:none}
+
+/* Live Visual Mini-Preview */
+.visual-preview{
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(130,148,205,.3);
+  box-shadow:0 16px 36px rgba(0,0,0,.35);
+}
+.visual-preview[hidden]{display:none}
+.vp-chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 14px;
+  background:rgba(6,8,18,.92);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+  color:var(--subtle);
+}
+.vp-dots{display:flex;gap:6px}
+.vp-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.vp-dots span:nth-child(1){background:#ff6b7d}
+.vp-dots span:nth-child(2){background:#ffd073}
+.vp-dots span:nth-child(3){background:#5cf2c2}
+.vp-canvas{
+  padding:22px;
+  transition:background .25s,color .25s;
+}
+.vp-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:1px solid currentColor;
+  border-bottom-color:rgba(140,155,200,.2);
+  font-size:12px;
+  font-family:var(--font-display);
+}
+.vp-nav-links{display:flex;gap:12px;opacity:.75;flex-wrap:wrap}
+.vp-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);
+  gap:18px;
+  align-items:center;
+  margin-bottom:20px;
+}
+.vp-name{
+  font:700 clamp(22px,3.2vw,30px)/1.18 var(--font-display);
+  margin:0 0 6px;
+}
+.vp-sub{font-size:13.5px;opacity:.78;margin:0 0 12px}
+.vp-btns{display:flex;gap:8px;flex-wrap:wrap}
+.vp-btn{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+.vp-frame{
+  aspect-ratio:4/5;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  font-size:12px;
+  border:1.5px dashed;
+  position:relative;
+  overflow:hidden;
+}
+.vp-section{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid rgba(140,155,200,.18);
+}
+.vp-sec-title{
+  font:700 11px/1.4 var(--font-display);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin:0 0 8px;
+}
+.vp-pills{display:flex;flex-wrap:wrap;gap:6px}
+.vp-pill{
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:999px;
+  border:1px solid;
+}
+.vp-projects{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.vp-proj-card{
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid rgba(140,155,200,.24);
+  font-size:12.5px;
+}
+.vp-proj-card.featured{grid-column:1/-1}
+.vp-proj-card strong{display:block;font-size:13.5px;margin-bottom:3px}
+.vp-caption{
+  margin:0;
+  padding:10px 14px;
+  font-size:12px;
+  color:var(--subtle);
+  background:rgba(6,8,18,.86);
+  border-top:1px solid rgba(255,255,255,.08);
+}
 
 .privacy-note{
-  margin:14px 0 0;
+  margin:16px 0 0;
   text-align:center;
   font-size:13.5px;
   color:var(--subtle);
 }
+
+/* Floating Quick Jump Pill */
+.fab-jump{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:35;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(90,232,255,.45);
+  background:rgba(11,16,34,.92);
+  backdrop-filter:blur(10px);
+  color:var(--cyan);
+  font:600 13px/1.3 var(--font-body);
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .2s,transform .2s,background .15s;
+}
+.fab-jump.is-visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.fab-jump:hover{background:rgba(20,30,62,.98)}
 
 /* Floating Toast */
 .toast{
@@ -716,6 +933,7 @@ footer.studio-footer{
   opacity:0;
   pointer-events:none;
   transition:opacity .2s,transform .2s;
+  max-width:92vw;
 }
 .toast.is-visible{
   opacity:1;
@@ -730,6 +948,7 @@ footer.studio-footer{
   padding:4px 11px;
   font:600 12.5px/1.3 var(--font-body);
   cursor:pointer;
+  white-space:nowrap;
 }
 
 /* Responsive */
@@ -738,13 +957,16 @@ footer.studio-footer{
   .orb-wrap{order:-1;max-width:170px;margin:0 auto -10px}
   .guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav-meta{display:none}
+  .vp-hero{grid-template-columns:1fr}
+  .vp-frame{aspect-ratio:16/7}
 }
 @media(max-width:640px){
   main{padding-top:20px}
-  .grid,.work-grid,.guide-steps{grid-template-columns:1fr}
+  .grid,.work-grid,.guide-steps,.vp-projects{grid-template-columns:1fr}
   .action-row .btn{width:100%}
   .hero-actions .btn{flex:1 1 auto}
   .section-head{flex-direction:column;gap:8px}
+  .fab-jump{right:12px;bottom:14px;padding:9px 13px;font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -767,7 +989,7 @@ footer.studio-footer{
       <a class="nav-pill" href="#sec-output" data-nav="sec-output">Prompt</a>
     </nav>
     <div class="nav-meta">
-      <span class="progress-badge" id="progressBadge">กรอกแล้ว 0 ช่อง</span>
+      <span class="progress-badge" id="progressBadge">กรอกแล้ว 0 รายการ</span>
     </div>
   </div>
   <div class="scroll-track" aria-hidden="true"><div class="scroll-bar" id="scrollBar"></div></div>
@@ -782,7 +1004,7 @@ footer.studio-footer{
       <div class="step-pills" aria-label="ขั้นตอนใช้งาน">
         <span class="step-pill"><b>01</b>กรอกข้อมูลจริง</span>
         <span class="step-pill"><b>02</b>เลือกสไตล์ที่ชอบ</span>
-        <span class="step-pill"><b>03</b>คัดลอกวางใน Canva</span>
+        <span class="step-pill"><b>03</b>ดูตัวอย่างแล้วคัดลอกวางใน Canva</span>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="btnStart">เริ่มกรอกข้อมูล</button>
@@ -824,9 +1046,9 @@ footer.studio-footer{
     <h3>วิธีนำ Prompt ไปสร้างเว็บ Portfolio ใน Canva</h3>
     <ol class="guide-steps">
       <li><strong>1. กรอกเฉพาะข้อมูลจริง</strong>ช่องไหนยังไม่มีให้เว้นว่างไว้ได้เลย ระบบจะข้ามช่องว่างให้อัตโนมัติ ไม่ให้ AI แต่งข้อมูลเอง</li>
-      <li><strong>2. กดคัดลอก Prompt</strong>กดปุ่ม “คัดลอก Prompt ทั้งหมด” ท้ายหน้า หรือบันทึกเป็นไฟล์ .txt เก็บไว้ใช้ภายหลัง</li>
-      <li><strong>3. วางใน Canva AI / Code</strong>เปิด Canva เลือก Canva AI หรือ Canva Code แล้ววาง Prompt ที่คัดลอกลงในช่องคำสั่ง</li>
-      <li><strong>4. แนบรูปและตรวจลิงก์</strong>แนบรูปประจำตัวหรือรูปผลงานจริงใน Canva (หรือใส่ทีหลัง) แล้วทดสอบปุ่มและลิงก์ทุกจุด</li>
+      <li><strong>2. ตรวจภาพตัวอย่าง &amp; ลิงก์</strong>ดูโครงสร้างจำลองและตรวจสอบชื่อ-ลิงก์ในส่วนท้ายหน้าก่อนคัดลอก</li>
+      <li><strong>3. กดคัดลอกแล้วเปิด Canva</strong>กด “คัดลอก Prompt ทั้งหมด” เปิด Canva AI / Canva Code แล้ววางลงในช่องคำสั่ง</li>
+      <li><strong>4. แนบรูปและปรับแต่งเพิ่ม</strong>แนบรูปประจำตัวหรือรูปผลงานจริงใน Canva (หรือใส่ทีหลัง) แล้วทดสอบปุ่มและลิงก์ทุกจุด</li>
     </ol>
   </aside>
 
@@ -857,6 +1079,7 @@ footer.studio-footer{
         <div class="field">
           <label class="field-label" for="f-portrait">รูปประจำตัวและตำแหน่งที่ต้องการ <span class="opt-tag">ไม่บังคับ</span></label>
           <input id="f-portrait" type="text" data-key="portrait" placeholder="เช่น รูปชุดนักเรียน ชิดขวา หรือเว้นกรอบ 4:5 ไว้ใส่เอง">
+          <div class="chip-row" id="portraitChips" aria-label="ตัวเลือกตำแหน่งรูปด่วน"></div>
         </div>
       </div>
     </section>
@@ -879,6 +1102,7 @@ footer.studio-footer{
         <div class="field">
           <label class="field-label" for="f-program">แผนการเรียน <span class="opt-tag">ไม่บังคับ</span></label>
           <input id="f-program" type="text" data-key="program" placeholder="เช่น วิทย์–คณิต, ศิลป์–ภาษา, ศิลป์–คำนวณ">
+          <div class="chip-row" id="programChips" aria-label="เลือกแผนการเรียนด่วน"></div>
         </div>
         <div class="field wide">
           <label class="field-label" for="f-interests">สิ่งที่สนใจ งานอดิเรก หรือลักษณะเด่น</label>
@@ -897,7 +1121,7 @@ footer.studio-footer{
         <div>
           <span class="section-tag">03 &nbsp;/&nbsp; WORK &amp; SKILLS</span>
           <h2>ผลงานและทักษะ</h2>
-          <p class="section-desc">เลือกทักษะที่ใช้จริง และเพิ่มผลงานหรือกิจกรรมที่ภูมิใจได้ตามจำนวนจริง (ผลงานที่ 1 จะแสดงเป็นภาพเด่นขนาดใหญ่)</p>
+          <p class="section-desc">เลือกทักษะที่ใช้จริง และเพิ่มหรือจัดลำดับผลงานที่ภูมิใจได้ตามจำนวนจริง (ผลงานที่ 1 จะแสดงเป็นภาพเด่นขนาดใหญ่)</p>
         </div>
         <span class="section-count" data-count="work">ยังไม่ได้กรอก</span>
       </div>
@@ -908,16 +1132,16 @@ footer.studio-footer{
           <div class="chip-row" id="skillChips" aria-label="เลือกทักษะยอดนิยม"></div>
         </div>
 
-        <!-- <div class="field wide">
+        <div class="field wide">
           <div class="field-label">
             <span>ผลงานหรือกิจกรรม</span>
-            <span class="opt-tag" id="workLimitNote">ใส่ได้สูงสุด 8 ผลงาน • ช่องไหนไม่มีเว้นว่างได้</span>
+            <span class="opt-tag" id="workLimitNote">ใส่ได้สูงสุด 8 ผลงาน • จัดลำดับขึ้น/ลงได้ • ช่องไหนไม่มีเว้นว่างได้</span>
           </div>
           <div class="work-list" id="workList"></div>
           <div class="work-footer">
             <button type="button" class="btn btn-ghost btn-sm" id="btnAddWork">+ เพิ่มผลงานหรือกิจกรรม</button>
           </div>
-        </div> -->
+        </div>
 
         <div class="field wide">
           <label class="field-label" for="f-awards">รางวัลหรือเกียรติบัตร <span class="opt-tag">ไม่บังคับ</span></label>
@@ -955,6 +1179,7 @@ footer.studio-footer{
         <div class="field">
           <label class="field-label" for="f-other-contact">LINE หรือช่องทางอื่น <span class="opt-tag">ไม่บังคับ</span></label>
           <input id="f-other-contact" type="text" data-key="otherContact" placeholder="เช่น GitHub: https://github.com/username หรือ LINE: https://line.me/ti/p/...">
+          <div class="chip-row" id="contactChips" aria-label="เติมรูปแบบช่องทางด่วน"></div>
         </div>
       </div>
     </section>
@@ -999,36 +1224,63 @@ footer.studio-footer{
   <footer class="studio-footer" id="sec-output">
     <span class="section-tag">READY TO CREATE</span>
     <h2>คัดลอก Prompt ไปใช้ใน Canva</h2>
-    <p class="section-desc">ตรวจสอบชื่อและลิงก์ในตัวอย่างด้านล่างก่อนคัดลอก รูปจริงให้แนบแยกใน Canva หรือใส่ภายหลังได้</p>
+    <p class="section-desc">ตรวจสอบชื่อ ลิงก์ และภาพจำลองเบื้องต้นก่อนคัดลอก รูปจริงให้แนบแยกใน Canva หรือใส่ภายหลังได้</p>
 
-    <div class="readiness-bar" id="readinessBar" aria-label="ความพร้อมของข้อมูล">
-      <span class="ready-item" id="ready-name">○ ชื่อ–นามสกุล (แนะนำให้กรอก)</span>
-      <span class="ready-item" id="ready-work">○ ทักษะหรือผลงาน</span>
-      <span class="ready-item" id="ready-contact">○ ช่องทางติดต่อ</span>
+    <div class="readiness-wrap">
+      <div class="readiness-top">
+        <span>ความพร้อมของข้อมูลหลัก</span>
+        <strong id="readinessLabel">0 / 3 หัวข้อสำคัญ</strong>
+      </div>
+      <div class="readiness-meter" aria-hidden="true"><div class="readiness-fill" id="readinessFill"></div></div>
+      <div class="readiness-bar" id="readinessBar" aria-label="ความพร้อมของข้อมูล">
+        <span class="ready-item" id="ready-name">○ ชื่อ–นามสกุล (แนะนำให้กรอก)</span>
+        <span class="ready-item" id="ready-work">○ ทักษะหรือผลงาน</span>
+        <span class="ready-item" id="ready-contact">○ ช่องทางติดต่อ</span>
+      </div>
     </div>
 
     <div class="action-row">
       <button type="button" class="btn btn-primary" id="btnCopy">คัดลอก Prompt ทั้งหมด</button>
       <button type="button" class="btn" id="btnSave">บันทึกเป็นไฟล์ .txt</button>
-      <button type="button" class="btn btn-ghost" id="btnTogglePreview" aria-expanded="true" aria-controls="previewBox">ซ่อนตัวอย่าง Prompt</button>
+      <a class="btn btn-ghost" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" id="btnOpenCanva">เปิด Canva ↗</a>
+      <button type="button" class="btn btn-ghost" id="btnTogglePreview" aria-expanded="true" aria-controls="previewBox">ซ่อนตัวอย่าง</button>
+    </div>
+
+    <div class="draft-row">
+      <span class="draft-label">จัดการแบบร่างบนเครื่อง:</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnExportDraft">บันทึกแบบร่าง (.json)</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnImportDraft">เปิดแบบร่าง (.json)</button>
+      <input type="file" id="draftFileInput" accept=".json,application/json" hidden>
     </div>
 
     <output id="status" role="status" aria-live="polite"></output>
 
     <div class="preview-box" id="previewBox">
       <div class="preview-toolbar">
-        <div class="tab-group" role="tablist" aria-label="โหมดดูตัวอย่าง Prompt">
-          <button type="button" class="tab-btn is-active" id="tabFull" role="tab" aria-selected="true">Prompt ฉบับเต็ม (พร้อมคำสั่งออกแบบ)</button>
+        <div class="tab-group" role="tablist" aria-label="โหมดดูตัวอย่าง">
+          <button type="button" class="tab-btn is-active" id="tabFull" role="tab" aria-selected="true">Prompt ฉบับเต็ม</button>
           <button type="button" class="tab-btn" id="tabData" role="tab" aria-selected="false">เฉพาะข้อมูลที่กรอก</button>
+          <button type="button" class="tab-btn" id="tabVisual" role="tab" aria-selected="false">จำลองหน้าตาเว็บ</button>
         </div>
         <span class="preview-stats" id="previewStats">0 ตัวอักษร</span>
       </div>
       <textarea id="preview" readonly rows="15" aria-label="ตัวอย่าง Prompt ที่สร้างขึ้น"></textarea>
+      <div class="visual-preview" id="visualPreview" hidden aria-label="ภาพจำลองโครงสร้างเว็บ Portfolio เบื้องต้น">
+        <div class="vp-chrome">
+          <div class="vp-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span id="vpUrl">my-portfolio.canva.site</span>
+          <span id="vpThemeTag">Cinematic Futuristic</span>
+        </div>
+        <div class="vp-canvas" id="vpCanvas"></div>
+        <p class="vp-caption">ภาพจำลองโครงสร้างและโทนสีเบื้องต้น • เว็บไซต์จริงพร้อมแอนิเมชัน 3 มิติและการโต้ตอบจะถูกสร้างใน Canva AI / Canva Code</p>
+      </div>
     </div>
 
     <p class="privacy-note">แบบฟอร์มนี้ทำงานบนเครื่องของคุณทั้งหมด ไม่มีการส่งข้อมูลหรือบันทึกคำตอบอัตโนมัติ — ส่งไฟล์ HTML นี้ให้เพื่อนกรอกต่อได้ทันที โดยแต่ละคนจะเริ่มด้วยแบบฟอร์มเปล่า</p>
   </footer>
 </main>
+
+<button type="button" class="fab-jump" id="btnJumpOutput" aria-label="ข้ามไปยังส่วนคัดลอก Prompt">↓ ไปคัดลอก Prompt</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <span id="toastText"></span>
@@ -1118,12 +1370,29 @@ const PROMPT_SPEC = {
 /* PROMPT_SPEC_END */
 
 (function () {
-  // const MAX_WORKS = 8;
-  // const SKILL_SUGGESTIONS = [
-  //   'Canva', 'CapCut', 'Procreate', 'Figma', 'Adobe Photoshop',
-  //   'Premiere Pro', 'Lightroom', 'Blender', 'HTML / CSS / JS',
-  //   'Python', 'ถ่ายภาพ', 'ตัดต่อวิดีโอ', 'การนำเสนองาน'
-  // ];
+  const MAX_WORKS = 8;
+  const COPY_BTN_LABEL = 'คัดลอก Prompt ทั้งหมด';
+
+  const PORTRAIT_SUGGESTIONS = [
+    'รูปชุดนักเรียนสุภาพ ชิดขวา',
+    'เว้นกรอบแนวตั้ง 4:5 ชิดขวาไว้ใส่รูปเอง',
+    'รูปครึ่งตัวแนวสร้างสรรค์ ชิดซ้าย'
+  ];
+  const PROGRAM_SUGGESTIONS = [
+    'วิทย์–คณิต', 'ศิลป์–คำนวณ', 'ศิลป์–ภาษา', 'ศิลป์–สังคม', 'เทคโนโลยี / คอมพิวเตอร์'
+  ];
+  const SKILL_SUGGESTIONS = [
+    'Canva', 'CapCut', 'Procreate', 'Figma', 'Adobe Photoshop',
+    'Premiere Pro', 'Lightroom', 'Blender', 'HTML / CSS / JS',
+    'Python', 'ถ่ายภาพ', 'ตัดต่อวิดีโอ', 'การนำเสนองาน'
+  ];
+  const CONTACT_TEMPLATES = [
+    { label: 'GitHub', prefix: 'GitHub: https://github.com/' },
+    { label: 'YouTube', prefix: 'YouTube: https://youtube.com/@' },
+    { label: 'TikTok', prefix: 'TikTok: https://tiktok.com/@' },
+    { label: 'Behance', prefix: 'Behance: https://behance.net/' },
+    { label: 'LINE', prefix: 'LINE: https://line.me/ti/p/' }
+  ];
   const EFFECT_SUGGESTIONS = [
     'วงแหวนแสงสามมิติ', 'อนุภาคแสงและดาวตก', 'การ์ดเอียงตามเมาส์ 3D',
     'เส้นแสงลากตามการเลื่อน', 'โหมดเรียบหรู ลดแอนิเมชัน'
@@ -1133,6 +1402,7 @@ const PROMPT_SPEC = {
     { label: 'ภาษาไทยทั้งหมด', value: 'ใช้ภาษาไทยทั้งหมด ทั้งเนื้อหาและเมนู' },
     { label: 'ภาษาอังกฤษทั้งหมด', value: 'ใช้ภาษาอังกฤษทั้งหมด (English only)' }
   ];
+
   const THEME_PRESETS = [
     {
       id: 'futuristic',
@@ -1140,7 +1410,8 @@ const PROMPT_SPEC = {
       sub: 'ค่าเริ่มต้น • ดำอมคราม ฟ้า–ม่วง',
       swatches: ['#080B18', '#37E8FF', '#9866FF'],
       colors: '',
-      mood: ''
+      mood: '',
+      palette: { bg: '#080B18', card: '#121830', text: '#F4F7FF', muted: '#A3B0D4', accent: '#37E8FF', accent2: '#9866FF', btnText: '#061124' }
     },
     {
       id: 'editorial',
@@ -1148,7 +1419,8 @@ const PROMPT_SPEC = {
       sub: 'ขาวนวล สะอาดตา สไตล์นิตยสาร',
       swatches: ['#FAF9F6', '#14161A', '#2563EB'],
       colors: 'พื้นหลังขาวนวล #FAF9F6 ตัวอักษรดำถ่าน #14161A เน้นสีน้ำเงินโคบอลต์ #2563EB เลี่ยงสีสะท้อนแสง',
-      mood: 'เรียบหรู สบายตา สไตล์นิตยสารสมัยใหม่ เว้นพื้นที่ว่างโปร่ง แอนิเมชันนุ่มนวลไม่หวือหวา'
+      mood: 'เรียบหรู สบายตา สไตล์นิตยสารสมัยใหม่ เว้นพื้นที่ว่างโปร่ง แอนิเมชันนุ่มนวลไม่หวือหวา',
+      palette: { bg: '#FAF9F6', card: '#FFFFFF', text: '#14161A', muted: '#596170', accent: '#2563EB', accent2: '#1D4ED8', btnText: '#FFFFFF' }
     },
     {
       id: 'cyber',
@@ -1156,7 +1428,8 @@ const PROMPT_SPEC = {
       sub: 'ดำสนิท เขียวมินต์ & ชมพูนีออน',
       swatches: ['#07070C', '#00F5A0', '#FF3B9A'],
       colors: 'พื้นหลังดำสนิท #07070C เน้นเขียวมินต์ #00F5A0 และชมพูนีออน #FF3B9A',
-      mood: 'ทันสมัยสไตล์สตูดิโอดิจิทัล มีขอบเรืองแสงและการ์ดเอียงตามเมาส์ 3D'
+      mood: 'ทันสมัยสไตล์สตูดิโอดิจิทัล, การ์ดเอียงตามเมาส์ 3D',
+      palette: { bg: '#07070C', card: '#131322', text: '#F5F7FF', muted: '#A0A4C4', accent: '#00F5A0', accent2: '#FF3B9A', btnText: '#04140D' }
     },
     {
       id: 'warm',
@@ -1164,7 +1437,8 @@ const PROMPT_SPEC = {
       sub: 'ครีมอบอุ่น ส้มอิฐ & เขียวมะกอก',
       swatches: ['#FBF6EE', '#E06D3B', '#4E6B53'],
       colors: 'พื้นหลังครีมอบอุ่น #FBF6EE ตัวอักษรน้ำตาลเข้ม #231A14 เน้นส้มอิฐ #E06D3B และเขียวมะกอก #4E6B53',
-      mood: 'อบอุ่น เป็นกันเอง มีความเป็นงานคราฟต์สร้างสรรค์ โค้งมน อ่านง่าย'
+      mood: 'อบอุ่น เป็นกันเอง มีความเป็นงานคราฟต์สร้างสรรค์ โค้งมน อ่านง่าย',
+      palette: { bg: '#FBF6EE', card: '#FFFDF9', text: '#231A14', muted: '#6E5A4C', accent: '#E06D3B', accent2: '#4E6B53', btnText: '#FFFFFF' }
     },
     {
       id: 'academic',
@@ -1172,7 +1446,8 @@ const PROMPT_SPEC = {
       sub: 'น้ำเงินเข้ม ทองแชมเปญ สุขุม',
       swatches: ['#0A1428', '#E5C17B', '#F8F7F2'],
       colors: 'พื้นหลังน้ำเงินกรมท่าเข้ม #0A1428 ตัวอักษรขาวงาช้าง #F8F7F2 เน้นทองแชมเปญ #E5C17B',
-      mood: 'สุขุม น่าเชื่อถือ หรูหราแบบพอร์ตวิชาการ เส้นแสงสีทองบางคมชัด'
+      mood: 'สุขุม น่าเชื่อถือ หรูหราแบบพอร์ตวิชาการ เส้นแสงสีทองบางคมชัด',
+      palette: { bg: '#0A1428', card: '#122140', text: '#F8F7F2', muted: '#A9B6D0', accent: '#E5C17B', accent2: '#6FA4FF', btnText: '#0A1428' }
     }
   ];
 
@@ -1226,11 +1501,13 @@ const PROMPT_SPEC = {
   const preview = el('preview');
   const statusEl = el('status');
   const workList = el('workList');
+
   let works = [emptyWork(), emptyWork()];
   let previewMode = 'full';
   let activePreset = 'futuristic';
   let lastClearedSnapshot = null;
   let toastTimer = null;
+  let copyResetTimer = null;
 
   function emptyWork() {
     return { title: '', role: '', tools: '', result: '', link: '' };
@@ -1252,19 +1529,46 @@ const PROMPT_SPEC = {
 
   function formatWorkItem(w) {
     const segments = [];
-    if (w.title.trim()) segments.push('ชื่อ: ' + w.title.trim());
-    if (w.role.trim()) segments.push('บทบาท: ' + w.role.trim());
-    if (w.tools.trim()) segments.push('เครื่องมือ: ' + w.tools.trim());
-    if (w.result.trim()) segments.push('ผลลัพธ์: ' + w.result.trim());
-    if (w.link.trim()) segments.push('รูป/ลิงก์: ' + w.link.trim());
+    if (w.title && w.title.trim()) segments.push('ชื่อ: ' + w.title.trim());
+    if (w.role && w.role.trim()) segments.push('บทบาท: ' + w.role.trim());
+    if (w.tools && w.tools.trim()) segments.push('เครื่องมือ: ' + w.tools.trim());
+    if (w.result && w.result.trim()) segments.push('ผลลัพธ์: ' + w.result.trim());
+    if (w.link && w.link.trim()) segments.push('รูป/ลิงก์: ' + w.link.trim());
     return segments.join(' | ');
   }
 
   function hasWorkData(w) {
-    return Boolean(w.title.trim() || w.role.trim() || w.tools.trim() || w.result.trim() || w.link.trim());
+    return Boolean(
+      (w.title && w.title.trim()) ||
+      (w.role && w.role.trim()) ||
+      (w.tools && w.tools.trim()) ||
+      (w.result && w.result.trim()) ||
+      (w.link && w.link.trim())
+    );
+  }
+
+  function moveWork(fromIdx, toIdx) {
+    if (toIdx < 0 || toIdx >= works.length || fromIdx === toIdx) return;
+    const moved = works.splice(fromIdx, 1)[0];
+    works.splice(toIdx, 0, moved);
+    renderWorkList();
+    syncAll();
+  }
+
+  function removeWork(index) {
+    if (works.length <= 1) return;
+    const hadContent = hasWorkData(works[index]);
+    if (hadContent) lastClearedSnapshot = captureSnapshot();
+    works.splice(index, 1);
+    renderWorkList();
+    syncAll();
+    if (hadContent) {
+      showToast('ลบผลงานที่ ' + (index + 1) + ' แล้ว', true);
+    }
   }
 
   function renderWorkList() {
+    if (!workList) return;
     workList.innerHTML = '';
     works.forEach((item, index) => {
       const card = document.createElement('div');
@@ -1288,19 +1592,39 @@ const PROMPT_SPEC = {
       }
       head.appendChild(titleWrap);
 
+      const actions = document.createElement('div');
+      actions.className = 'work-item-actions';
+
       if (works.length > 1) {
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'icon-btn';
+        upBtn.textContent = '↑';
+        upBtn.disabled = index === 0;
+        upBtn.setAttribute('aria-label', 'เลื่อนผลงานที่ ' + (index + 1) + ' ขึ้น');
+        upBtn.title = index === 1 ? 'เลื่อนขึ้นเป็นผลงานเด่น #1' : 'เลื่อนขึ้น';
+        upBtn.onclick = () => moveWork(index, index - 1);
+        actions.appendChild(upBtn);
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'icon-btn';
+        downBtn.textContent = '↓';
+        downBtn.disabled = index === works.length - 1;
+        downBtn.setAttribute('aria-label', 'เลื่อนผลงานที่ ' + (index + 1) + ' ลง');
+        downBtn.title = 'เลื่อนลง';
+        downBtn.onclick = () => moveWork(index, index + 1);
+        actions.appendChild(downBtn);
+
         const rm = document.createElement('button');
         rm.type = 'button';
         rm.className = 'btn btn-danger-ghost';
-        rm.textContent = 'ลบรายการนี้';
+        rm.textContent = 'ลบ';
         rm.setAttribute('aria-label', 'ลบผลงานหรือกิจกรรมที่ ' + (index + 1));
-        rm.onclick = () => {
-          works.splice(index, 1);
-          renderWorkList();
-          syncAll();
-        };
-        head.appendChild(rm);
+        rm.onclick = () => removeWork(index);
+        actions.appendChild(rm);
       }
+      head.appendChild(actions);
       card.appendChild(head);
 
       const grid = document.createElement('div');
@@ -1325,7 +1649,7 @@ const PROMPT_SPEC = {
         inp.dataset.workProp = def.prop;
         inp.addEventListener('input', () => {
           works[index][def.prop] = inp.value;
-          statusEl.textContent = '';
+          if (statusEl) statusEl.textContent = '';
           syncAll();
         });
         lbl.appendChild(inp);
@@ -1337,17 +1661,20 @@ const PROMPT_SPEC = {
     });
 
     const addBtn = el('btnAddWork');
-    addBtn.disabled = works.length >= MAX_WORKS;
-    addBtn.textContent = works.length >= MAX_WORKS
-      ? 'เพิ่มครบสูงสุด ' + MAX_WORKS + ' ผลงานแล้ว'
-      : '+ เพิ่มผลงานหรือกิจกรรม (' + works.length + '/' + MAX_WORKS + ')';
+    if (addBtn) {
+      addBtn.disabled = works.length >= MAX_WORKS;
+      addBtn.textContent = works.length >= MAX_WORKS
+        ? 'เพิ่มครบสูงสุด ' + MAX_WORKS + ' ผลงานแล้ว'
+        : '+ เพิ่มผลงานหรือกิจกรรม (' + works.length + '/' + MAX_WORKS + ')';
+    }
   }
 
   function splitCsv(text) {
-    return text.split(',').map(s => s.trim()).filter(Boolean);
+    return (text || '').split(',').map(s => s.trim()).filter(Boolean);
   }
 
   function toggleCsvToken(inputEl, token) {
+    if (!inputEl) return;
     const items = splitCsv(inputEl.value);
     const idx = items.findIndex(x => x.toLowerCase() === token.toLowerCase());
     if (idx >= 0) {
@@ -1356,54 +1683,128 @@ const PROMPT_SPEC = {
       items.push(token);
     }
     inputEl.value = items.join(', ');
-    statusEl.textContent = '';
+    if (statusEl) statusEl.textContent = '';
     syncAll();
   }
 
   function renderChips() {
+    const portraitContainer = el('portraitChips');
+    if (portraitContainer) {
+      portraitContainer.innerHTML = '';
+      PORTRAIT_SUGGESTIONS.forEach(text => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = text;
+        btn.dataset.setVal = text;
+        btn.onclick = () => {
+          const inp = el('f-portrait');
+          if (!inp) return;
+          inp.value = inp.value.trim() === text ? '' : text;
+          if (statusEl) statusEl.textContent = '';
+          syncAll();
+        };
+        portraitContainer.appendChild(btn);
+      });
+    }
+
+    const programContainer = el('programChips');
+    if (programContainer) {
+      programContainer.innerHTML = '';
+      PROGRAM_SUGGESTIONS.forEach(text => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = text;
+        btn.dataset.setVal = text;
+        btn.onclick = () => {
+          const inp = el('f-program');
+          if (!inp) return;
+          inp.value = inp.value.trim() === text ? '' : text;
+          if (statusEl) statusEl.textContent = '';
+          syncAll();
+        };
+        programContainer.appendChild(btn);
+      });
+    }
+
     const skillContainer = el('skillChips');
-    skillContainer.innerHTML = '';
-    SKILL_SUGGESTIONS.forEach(skill => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = '+ ' + skill;
-      btn.dataset.token = skill;
-      btn.onclick = () => toggleCsvToken(el('f-skills'), skill);
-      skillContainer.appendChild(btn);
-    });
+    if (skillContainer) {
+      skillContainer.innerHTML = '';
+      SKILL_SUGGESTIONS.forEach(skill => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = '+ ' + skill;
+        btn.dataset.token = skill;
+        btn.onclick = () => toggleCsvToken(el('f-skills'), skill);
+        skillContainer.appendChild(btn);
+      });
+    }
+
+    const contactContainer = el('contactChips');
+    if (contactContainer) {
+      contactContainer.innerHTML = '';
+      CONTACT_TEMPLATES.forEach(tpl => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = '+ ' + tpl.label;
+        btn.dataset.prefix = tpl.prefix;
+        btn.onclick = () => {
+          const inp = el('f-other-contact');
+          if (!inp) return;
+          const cur = inp.value.trim();
+          if (!cur) {
+            inp.value = tpl.prefix;
+          } else if (!cur.toLowerCase().includes(tpl.label.toLowerCase())) {
+            inp.value = cur + ' | ' + tpl.prefix;
+          }
+          inp.focus();
+          if (statusEl) statusEl.textContent = '';
+          syncAll();
+        };
+        contactContainer.appendChild(btn);
+      });
+    }
 
     const effectContainer = el('effectChips');
-    effectContainer.innerHTML = '';
-    EFFECT_SUGGESTIONS.forEach(effect => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = '+ ' + effect;
-      btn.dataset.token = effect;
-      btn.onclick = () => toggleCsvToken(el('f-mood'), effect);
-      effectContainer.appendChild(btn);
-    });
+    if (effectContainer) {
+      effectContainer.innerHTML = '';
+      EFFECT_SUGGESTIONS.forEach(effect => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = '+ ' + effect;
+        btn.dataset.token = effect;
+        btn.onclick = () => toggleCsvToken(el('f-mood'), effect);
+        effectContainer.appendChild(btn);
+      });
+    }
 
     const langContainer = el('langChips');
-    langContainer.innerHTML = '';
-    LANG_OPTIONS.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = opt.label;
-      btn.dataset.langVal = opt.value;
-      btn.onclick = () => {
-        el('f-language').value = opt.value;
-        statusEl.textContent = '';
-        syncAll();
-      };
-      langContainer.appendChild(btn);
-    });
+    if (langContainer) {
+      langContainer.innerHTML = '';
+      LANG_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = opt.label;
+        btn.dataset.langVal = opt.value;
+        btn.onclick = () => {
+          const inp = el('f-language');
+          if (inp) inp.value = opt.value;
+          if (statusEl) statusEl.textContent = '';
+          syncAll();
+        };
+        langContainer.appendChild(btn);
+      });
+    }
   }
 
   function renderPresets() {
     const grid = el('presetGrid');
+    if (!grid) return;
     grid.innerHTML = '';
     THEME_PRESETS.forEach(preset => {
       const btn = document.createElement('button');
@@ -1434,9 +1835,9 @@ const PROMPT_SPEC = {
 
       btn.onclick = () => {
         activePreset = preset.id;
-        el('f-colors').value = preset.colors;
-        el('f-mood').value = preset.mood;
-        statusEl.textContent = '';
+        setFieldVal('colors', preset.colors);
+        setFieldVal('mood', preset.mood);
+        if (statusEl) statusEl.textContent = '';
         syncAll();
       };
       grid.appendChild(btn);
@@ -1444,43 +1845,66 @@ const PROMPT_SPEC = {
   }
 
   function syncChipStates() {
-    const skillSet = new Set(splitCsv(el('f-skills').value).map(s => s.toLowerCase()));
-    el('skillChips').querySelectorAll('.chip').forEach(btn => {
-      const selected = skillSet.has(btn.dataset.token.toLowerCase());
-      btn.classList.toggle('is-selected', selected);
-      btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
-    });
+    const syncSingle = (containerId, currentVal) => {
+      const box = el(containerId);
+      if (!box) return;
+      box.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.setVal === currentVal);
+      });
+    };
+    syncSingle('portraitChips', getFieldVal('portrait'));
+    syncSingle('programChips', getFieldVal('program'));
 
-    const moodSet = new Set(splitCsv(el('f-mood').value).map(s => s.toLowerCase()));
-    el('effectChips').querySelectorAll('.chip').forEach(btn => {
-      const selected = moodSet.has(btn.dataset.token.toLowerCase());
-      btn.classList.toggle('is-selected', selected);
-      btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
-    });
+    const skillBox = el('skillChips');
+    if (skillBox) {
+      const skillSet = new Set(splitCsv(getFieldVal('skills')).map(s => s.toLowerCase()));
+      skillBox.querySelectorAll('.chip').forEach(btn => {
+        const selected = skillSet.has(btn.dataset.token.toLowerCase());
+        btn.classList.toggle('is-selected', selected);
+        btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
+      });
+    }
 
-    const langVal = el('f-language').value.trim();
-    el('langChips').querySelectorAll('.chip').forEach(btn => {
-      btn.classList.toggle('is-selected', btn.dataset.langVal === langVal);
-    });
+    const effectBox = el('effectChips');
+    if (effectBox) {
+      const moodSet = new Set(splitCsv(getFieldVal('mood')).map(s => s.toLowerCase()));
+      effectBox.querySelectorAll('.chip').forEach(btn => {
+        const selected = moodSet.has(btn.dataset.token.toLowerCase());
+        btn.classList.toggle('is-selected', selected);
+        btn.textContent = (selected ? '✓ ' : '+ ') + btn.dataset.token;
+      });
+    }
 
-    const curColors = el('f-colors').value.trim();
-    const curMood = el('f-mood').value.trim();
-    const matched = THEME_PRESETS.find(p => p.colors === curColors && (p.mood === curMood || (p.id === 'futuristic' && curColors === '')));
-    activePreset = matched ? matched.id : '';
-    el('presetGrid').querySelectorAll('.preset-card').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.presetId === activePreset);
-    });
+    const langBox = el('langChips');
+    if (langBox) {
+      const langVal = getFieldVal('language');
+      langBox.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.langVal === langVal);
+      });
+    }
+
+    const presetBox = el('presetGrid');
+    if (presetBox) {
+      const curColors = getFieldVal('colors');
+      const matched = THEME_PRESETS.find(p => p.colors === curColors);
+      activePreset = matched ? matched.id : '';
+      presetBox.querySelectorAll('.preset-card').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.presetId === activePreset);
+      });
+    }
   }
 
   function validateContacts() {
     const emailVal = getFieldVal('email');
     const emailHint = el('hint-email');
-    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      emailHint.className = 'field-hint warn';
-      emailHint.textContent = 'ตรวจสอบรูปแบบอีเมลอีกครั้ง เช่น name@example.com';
-    } else {
-      emailHint.className = 'field-hint';
-      emailHint.textContent = '';
+    if (emailHint) {
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        emailHint.className = 'field-hint warn';
+        emailHint.textContent = 'ตรวจสอบรูปแบบอีเมลอีกครั้ง เช่น name@example.com';
+      } else {
+        emailHint.className = 'field-hint';
+        emailHint.textContent = '';
+      }
     }
 
     [
@@ -1489,6 +1913,7 @@ const PROMPT_SPEC = {
     ].forEach(({ key, hintId, base }) => {
       const val = getFieldVal(key);
       const hint = el(hintId);
+      if (!hint) return;
       hint.innerHTML = '';
       if (val && !/^https?:\/\//i.test(val)) {
         hint.className = 'field-hint warn';
@@ -1558,6 +1983,206 @@ const PROMPT_SPEC = {
     return blocks.join('\n\n');
   }
 
+  function renderVisualPreview() {
+    const canvas = el('vpCanvas');
+    if (!canvas) return;
+    const presetObj = THEME_PRESETS.find(p => p.id === activePreset) || THEME_PRESETS[0];
+    const pal = presetObj.palette;
+
+    const themeTag = el('vpThemeTag');
+    if (themeTag) {
+      themeTag.textContent = activePreset ? presetObj.name : 'Custom Style';
+    }
+
+    canvas.innerHTML = '';
+    canvas.style.background = pal.bg;
+    canvas.style.color = pal.text;
+
+    const nameText = getFieldVal('fullname') || 'ชื่อ–นามสกุลของคุณ';
+    const nickText = getFieldVal('nickname');
+    const sloganText = getFieldVal('slogan') || 'พื้นที่เล่าเรื่องราว ความสนใจ และผลงานที่ภาคภูมิใจของคุณ';
+    const portraitNote = getFieldVal('portrait') || 'กรอบรูปประจำตัว 4:5 (แนบรูปใน Canva)';
+    const school = getFieldVal('school');
+    const program = getFieldVal('program');
+    const interests = getFieldVal('interests');
+    const goals = getFieldVal('goals');
+    const skillsList = splitCsv(getFieldVal('skills'));
+    const filledWorks = works.filter(hasWorkData);
+
+    const urlNode = el('vpUrl');
+    if (urlNode) {
+      const slug = (nickText || nameText).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-portfolio';
+      urlNode.textContent = slug + '.canva.site';
+    }
+
+    // Mini Nav
+    const nav = document.createElement('div');
+    nav.className = 'vp-nav';
+    const brand = document.createElement('strong');
+    brand.textContent = nickText || nameText;
+    brand.style.color = pal.accent;
+    const navLinks = document.createElement('div');
+    navLinks.className = 'vp-nav-links';
+    ['Home', 'About Me', 'Portfolio & Skills', 'Contact'].forEach(t => {
+      const s = document.createElement('span');
+      s.textContent = t;
+      navLinks.appendChild(s);
+    });
+    nav.appendChild(brand);
+    nav.appendChild(navLinks);
+    canvas.appendChild(nav);
+
+    // Mini Hero
+    const hero = document.createElement('div');
+    hero.className = 'vp-hero';
+    const heroLeft = document.createElement('div');
+
+    const hName = document.createElement('h3');
+    hName.className = 'vp-name';
+    hName.textContent = nameText + (nickText ? ' • ' + nickText : '');
+    heroLeft.appendChild(hName);
+
+    const pSlogan = document.createElement('p');
+    pSlogan.className = 'vp-sub';
+    pSlogan.style.color = pal.muted;
+    pSlogan.textContent = sloganText;
+    heroLeft.appendChild(pSlogan);
+
+    const btns = document.createElement('div');
+    btns.className = 'vp-btns';
+    const b1 = document.createElement('span');
+    b1.className = 'vp-btn';
+    b1.textContent = 'ดูผลงาน';
+    b1.style.background = pal.accent;
+    b1.style.color = pal.btnText;
+    const b2 = document.createElement('span');
+    b2.className = 'vp-btn';
+    b2.textContent = 'ติดต่อฉัน';
+    b2.style.border = '1px solid ' + pal.accent2;
+    b2.style.color = pal.text;
+    btns.appendChild(b1);
+    btns.appendChild(b2);
+    heroLeft.appendChild(btns);
+
+    const frame = document.createElement('div');
+    frame.className = 'vp-frame';
+    frame.style.background = pal.card;
+    frame.style.borderColor = pal.accent;
+    frame.style.color = pal.muted;
+    const fTitle = document.createElement('strong');
+    fTitle.textContent = '4:5 Portrait';
+    fTitle.style.color = pal.accent;
+    const fSub = document.createElement('span');
+    fSub.textContent = portraitNote.slice(0, 60) + (portraitNote.length > 60 ? '…' : '');
+    frame.appendChild(fTitle);
+    frame.appendChild(fSub);
+
+    hero.appendChild(heroLeft);
+    hero.appendChild(frame);
+    canvas.appendChild(hero);
+
+    // Mini About
+    if (school || program || interests || goals) {
+      const secAbout = document.createElement('div');
+      secAbout.className = 'vp-section';
+      const tAbout = document.createElement('div');
+      tAbout.className = 'vp-sec-title';
+      tAbout.style.color = pal.accent;
+      tAbout.textContent = '02  ABOUT ME';
+      secAbout.appendChild(tAbout);
+
+      if (school || program) {
+        const edu = document.createElement('div');
+        edu.style.fontWeight = '600';
+        edu.style.fontSize = '13.5px';
+        edu.style.marginBottom = '4px';
+        edu.textContent = [school, program ? 'แผนการเรียน' + program : ''].filter(Boolean).join(' • ');
+        secAbout.appendChild(edu);
+      }
+      if (interests || goals) {
+        const bio = document.createElement('div');
+        bio.style.fontSize = '12.5px';
+        bio.style.color = pal.muted;
+        bio.textContent = [interests, goals].filter(Boolean).join(' → ');
+        secAbout.appendChild(bio);
+      }
+      canvas.appendChild(secAbout);
+    }
+
+    // Mini Portfolio & Skills
+    if (skillsList.length || filledWorks.length) {
+      const secWork = document.createElement('div');
+      secWork.className = 'vp-section';
+      const tWork = document.createElement('div');
+      tWork.className = 'vp-sec-title';
+      tWork.style.color = pal.accent;
+      tWork.textContent = '03  PORTFOLIO & SKILLS';
+      secWork.appendChild(tWork);
+
+      if (skillsList.length) {
+        const pills = document.createElement('div');
+        pills.className = 'vp-pills';
+        skillsList.slice(0, 10).forEach(sk => {
+          const p = document.createElement('span');
+          p.className = 'vp-pill';
+          p.style.borderColor = pal.accent2;
+          p.style.color = pal.text;
+          p.textContent = sk;
+          pills.appendChild(p);
+        });
+        secWork.appendChild(pills);
+      }
+
+      if (filledWorks.length) {
+        const projGrid = document.createElement('div');
+        projGrid.className = 'vp-projects';
+        filledWorks.forEach((w, idx) => {
+          const card = document.createElement('div');
+          card.className = 'vp-proj-card' + (idx === 0 ? ' featured' : '');
+          card.style.background = pal.card;
+          if (idx === 0) card.style.borderColor = pal.accent;
+          const st = document.createElement('strong');
+          st.textContent = (idx === 0 ? '★ ' : '') + (w.title.trim() || 'ผลงานที่ ' + (idx + 1));
+          card.appendChild(st);
+          const meta = document.createElement('span');
+          meta.style.color = pal.muted;
+          meta.textContent = [w.role.trim(), w.tools.trim(), w.result.trim()].filter(Boolean).join(' • ') || 'รายละเอียดผลงาน';
+          card.appendChild(meta);
+          projGrid.appendChild(card);
+        });
+        secWork.appendChild(projGrid);
+      }
+      canvas.appendChild(secWork);
+    }
+
+    // Mini Contact
+    const contacts = [
+      getFieldVal('email') ? '✉ ' + getFieldVal('email') : '',
+      getFieldVal('instagram') ? 'IG' : '',
+      getFieldVal('facebook') ? 'FB' : '',
+      getFieldVal('otherContact') ? 'ช่องทางอื่น' : ''
+    ].filter(Boolean);
+    const secContact = document.createElement('div');
+    secContact.className = 'vp-section';
+    const tCon = document.createElement('div');
+    tCon.className = 'vp-sec-title';
+    tCon.style.color = pal.accent;
+    tCon.textContent = '04  CONTACT • มาทำความรู้จักกัน';
+    secContact.appendChild(tCon);
+    const conPills = document.createElement('div');
+    conPills.className = 'vp-pills';
+    (contacts.length ? contacts : ['เว้นพื้นที่สำหรับเพิ่มช่องทางติดต่อภายหลัง']).forEach(c => {
+      const p = document.createElement('span');
+      p.className = 'vp-pill';
+      p.style.borderColor = contacts.length ? pal.accent : 'rgba(140,155,200,.35)';
+      p.style.color = contacts.length ? pal.text : pal.muted;
+      p.textContent = c;
+      conPills.appendChild(p);
+    });
+    secContact.appendChild(conPills);
+    canvas.appendChild(secContact);
+  }
+
   function updateCountsAndReadiness() {
     const sectionCounts = {
       home: ['fullname', 'nickname', 'slogan', 'portrait'].filter(k => getFieldVal(k)).length,
@@ -1568,7 +2193,8 @@ const PROMPT_SPEC = {
     };
 
     const totalFilled = Object.values(sectionCounts).reduce((a, b) => a + b, 0);
-    el('progressBadge').textContent = 'กรอกแล้ว ' + totalFilled + ' รายการ';
+    const badgeEl = el('progressBadge');
+    if (badgeEl) badgeEl.textContent = 'กรอกแล้ว ' + totalFilled + ' รายการ';
 
     const updateBadge = (name, count, text) => {
       const badge = document.querySelector('[data-count="' + name + '"]');
@@ -1589,9 +2215,18 @@ const PROMPT_SPEC = {
     const hasName = Boolean(getFieldVal('fullname') || getFieldVal('nickname'));
     const hasWork = sectionCounts.work > 0;
     const hasContact = sectionCounts.contact > 0;
+    const score = (hasName ? 1 : 0) + (hasWork ? 1 : 0) + (hasContact ? 1 : 0);
+
+    const fill = el('readinessFill');
+    if (fill) fill.style.width = Math.round((score / 3) * 100) + '%';
+    const label = el('readinessLabel');
+    if (label) {
+      label.textContent = score === 3 ? 'พร้อมนำไปสร้างใน Canva แล้ว! (3 / 3)' : score + ' / 3 หัวข้อสำคัญ';
+    }
 
     const setReady = (id, ok, doneLabel, todoLabel) => {
       const node = el(id);
+      if (!node) return;
       node.classList.toggle('is-done', ok);
       node.textContent = (ok ? '✓ ' : '○ ') + (ok ? doneLabel : todoLabel);
     };
@@ -1600,12 +2235,43 @@ const PROMPT_SPEC = {
     setReady('ready-contact', hasContact, 'มีช่องทางติดต่อแล้ว', 'ช่องทางติดต่อ');
   }
 
+  function setPreviewMode(mode) {
+    previewMode = mode;
+    const tabs = [
+      { id: 'tabFull', m: 'full' },
+      { id: 'tabData', m: 'data' },
+      { id: 'tabVisual', m: 'visual' }
+    ];
+    tabs.forEach(({ id, m }) => {
+      const btn = el(id);
+      if (!btn) return;
+      const active = m === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    const visualEl = el('visualPreview');
+    if (preview) preview.hidden = mode === 'visual';
+    if (visualEl) visualEl.hidden = mode !== 'visual';
+    updatePreview();
+  }
+
   function updatePreview() {
     const fullText = generateFullPrompt();
+    const statsEl = el('previewStats');
+    if (previewMode === 'visual') {
+      renderVisualPreview();
+      if (statsEl) {
+        const filledWorks = works.filter(hasWorkData).length;
+        statsEl.textContent = 'ภาพจำลองสด • ' + filledWorks + ' ผลงาน';
+      }
+      return fullText;
+    }
     const displayText = previewMode === 'full' ? fullText : generateDataOnly();
-    preview.value = displayText;
-    const lines = displayText.split('\n').length;
-    el('previewStats').textContent = displayText.length.toLocaleString('th-TH') + ' ตัวอักษร • ' + lines + ' บรรทัด';
+    if (preview) preview.value = displayText;
+    if (statsEl) {
+      const lines = displayText.split('\n').length;
+      statsEl.textContent = displayText.length.toLocaleString('th-TH') + ' ตัวอักษร • ' + lines + ' บรรทัด';
+    }
     return fullText;
   }
 
@@ -1617,10 +2283,12 @@ const PROMPT_SPEC = {
   }
 
   function showToast(message, allowUndo) {
-    el('toastText').textContent = message;
+    const textEl = el('toastText');
     const undoBtn = el('toastUndo');
-    undoBtn.hidden = !allowUndo;
     const toast = el('toast');
+    if (!toast || !textEl) return;
+    textEl.textContent = message;
+    if (undoBtn) undoBtn.hidden = !allowUndo;
     toast.classList.add('is-visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), allowUndo ? 6500 : 3200);
@@ -1632,179 +2300,302 @@ const PROMPT_SPEC = {
       fields[node.dataset.key] = node.value;
     });
     return {
+      version: 1,
       fields,
       works: works.map(w => ({ ...w }))
     };
   }
 
   function restoreSnapshot(snap) {
-    if (!snap) return;
-    Object.entries(snap.fields).forEach(([k, v]) => setFieldVal(k, v));
-    works = snap.works.length ? snap.works.map(w => ({ ...w })) : [emptyWork(), emptyWork()];
+    if (!snap || typeof snap !== 'object') return;
+    const fields = snap.fields && typeof snap.fields === 'object' ? snap.fields : {};
+    document.querySelectorAll('[data-key]').forEach(node => {
+      const k = node.dataset.key;
+      node.value = typeof fields[k] === 'string' ? fields[k] : '';
+    });
+    if (Array.isArray(snap.works) && snap.works.length) {
+      works = snap.works.slice(0, MAX_WORKS).map(w => ({
+        title: String((w && w.title) || ''),
+        role: String((w && w.role) || ''),
+        tools: String((w && w.tools) || ''),
+        result: String((w && w.result) || ''),
+        link: String((w && w.link) || '')
+      }));
+    } else {
+      works = [emptyWork(), emptyWork()];
+    }
     renderWorkList();
     syncAll();
   }
 
-  function buildDownloadFilename() {
+  function sanitizeFilenameBase() {
     const raw = (getFieldVal('fullname') || getFieldVal('nickname') || '').trim();
-    const clean = raw
+    return raw
       .replace(/[\\/:*?"<>|]+/g, '')
       .replace(/\s+/g, '-')
       .slice(0, 40);
-    return clean ? 'Portfolio-Prompt-' + clean + '.txt' : 'My-Portfolio-Prompt.txt';
   }
 
-  // Event Bindings
-  el('portfolioForm').addEventListener('input', e => {
-    if (e.target && e.target.dataset && e.target.dataset.key) {
-      statusEl.textContent = '';
-      syncAll();
-    }
-  });
+  function buildDownloadFilename(prefix, fallback, ext) {
+    const clean = sanitizeFilenameBase();
+    return clean ? prefix + clean + ext : fallback + ext;
+  }
 
-  el('btnStart').onclick = () => {
-    el('sec-home').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => el('f-fullname').focus(), 260);
-  };
-
-  el('btnAddWork').onclick = () => {
-    if (works.length >= MAX_WORKS) return;
-    works.push(emptyWork());
-    renderWorkList();
-    syncAll();
-    const lastCard = workList.lastElementChild;
-    const firstInput = lastCard && lastCard.querySelector('input');
-    if (firstInput) firstInput.focus();
-  };
-
-  el('btnGuide').onclick = () => {
-    const panel = el('guidePanel');
-    const willOpen = panel.hidden;
-    panel.hidden = !willOpen;
-    el('btnGuide').setAttribute('aria-expanded', String(willOpen));
-  };
-
-  el('btnSample').onclick = () => {
-    lastClearedSnapshot = captureSnapshot();
-    restoreSnapshot(SAMPLE_DATA);
-    statusEl.textContent = 'ใส่ข้อมูลตัวอย่างให้แล้ว — ลองแก้ไขหรือเลื่อนลงไปดูตัวอย่าง Prompt ด้านล่างได้เลย';
-    showToast('ใส่ข้อมูลตัวอย่างเรียบร้อย', true);
-  };
-
-  el('btnClear').onclick = () => {
-    lastClearedSnapshot = captureSnapshot();
-    document.querySelectorAll('[data-key]').forEach(node => { node.value = ''; });
-    works = [emptyWork(), emptyWork()];
-    activePreset = 'futuristic';
-    renderWorkList();
-    syncAll();
-    statusEl.textContent = 'ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว';
-    showToast('ล้างข้อมูลทั้งหมดแล้ว', true);
-  };
-
-  el('toastUndo').onclick = () => {
-    if (!lastClearedSnapshot) return;
-    const snap = lastClearedSnapshot;
-    lastClearedSnapshot = null;
-    restoreSnapshot(snap);
-    el('toast').classList.remove('is-visible');
-    statusEl.textContent = 'กู้คืนข้อมูลก่อนหน้าเรียบร้อยแล้ว';
-  };
-
-  el('tabFull').onclick = () => {
-    previewMode = 'full';
-    el('tabFull').classList.add('is-active');
-    el('tabFull').setAttribute('aria-selected', 'true');
-    el('tabData').classList.remove('is-active');
-    el('tabData').setAttribute('aria-selected', 'false');
-    updatePreview();
-  };
-
-  el('tabData').onclick = () => {
-    previewMode = 'data';
-    el('tabData').classList.add('is-active');
-    el('tabData').setAttribute('aria-selected', 'true');
-    el('tabFull').classList.remove('is-active');
-    el('tabFull').setAttribute('aria-selected', 'false');
-    updatePreview();
-  };
-
-  el('btnTogglePreview').onclick = () => {
-    const box = el('previewBox');
-    const willShow = box.hidden;
-    box.hidden = !willShow;
-    el('btnTogglePreview').setAttribute('aria-expanded', String(willShow));
-    el('btnTogglePreview').textContent = willShow ? 'ซ่อนตัวอย่าง Prompt' : 'แสดงตัวอย่าง Prompt';
-  };
-
-  el('btnCopy').onclick = async () => {
-    const fullText = syncAll();
-    try {
-      await navigator.clipboard.writeText(fullText);
-    } catch {
-      el('previewBox').hidden = false;
-      el('btnTogglePreview').setAttribute('aria-expanded', 'true');
-      el('btnTogglePreview').textContent = 'ซ่อนตัวอย่าง Prompt';
-      if (previewMode !== 'full') {
-        previewMode = 'full';
-        el('tabFull').classList.add('is-active');
-        el('tabData').classList.remove('is-active');
-        updatePreview();
-      }
-      preview.focus();
-      preview.select();
-      try {
-        if (!document.execCommand('copy')) throw new Error('copy-failed');
-      } catch {
-        statusEl.textContent = 'เลือกข้อความทั้งหมดให้แล้ว กด Ctrl+C (หรือ Cmd+C) เพื่อคัดลอกได้เลย';
-        return;
-      }
-    }
-    const btn = el('btnCopy');
-    const oldLabel = btn.textContent;
-    btn.textContent = '✓ คัดลอกแล้ว นำไปวางใน Canva ได้เลย';
-    statusEl.textContent = 'คัดลอก Prompt ทั้งหมดแล้ว นำไปวางใน Canva AI / Canva Code ได้เลย';
-    showToast('คัดลอก Prompt เรียบร้อยแล้ว', false);
-    setTimeout(() => { btn.textContent = oldLabel; }, 2200);
-  };
-
-  el('btnSave').onclick = () => {
-    const text = syncAll().replace(/\r?\n/g, '\r\n');
-    const blob = new Blob(['\ufeff', text], { type: 'text/plain;charset=utf-8' });
+  function triggerDownload(content, mimeType, filename) {
+    const blob = new Blob([content], { type: mimeType });
     const a = document.createElement('a');
-    const filename = buildDownloadFilename();
     a.href = URL.createObjectURL(blob);
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    statusEl.textContent = 'บันทึกไฟล์ ' + filename + ' เรียบร้อยแล้ว';
-    showToast('ดาวน์โหลด ' + filename + ' แล้ว', false);
-  };
+  }
 
-  // Scroll Progress & Active Section Highlight
+  function setActiveNav(sectionId) {
+    document.querySelectorAll('.nav-pill[data-nav]').forEach(p => {
+      p.classList.toggle('is-active', p.dataset.nav === sectionId);
+    });
+  }
+
+  // Event Bindings
+  const formEl = el('portfolioForm');
+  if (formEl) {
+    formEl.addEventListener('submit', e => e.preventDefault());
+    formEl.addEventListener('input', e => {
+      if (e.target && e.target.dataset && e.target.dataset.key) {
+        if (statusEl) statusEl.textContent = '';
+        syncAll();
+      }
+    });
+  }
+
+  const btnStart = el('btnStart');
+  if (btnStart) {
+    btnStart.onclick = () => {
+      const sec = el('sec-home');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      const first = el('f-fullname');
+      if (first) {
+        setTimeout(() => {
+          try { first.focus({ preventScroll: true }); } catch { first.focus(); }
+        }, 320);
+      }
+    };
+  }
+
+  const btnAddWork = el('btnAddWork');
+  if (btnAddWork) {
+    btnAddWork.onclick = () => {
+      if (works.length >= MAX_WORKS) return;
+      works.push(emptyWork());
+      renderWorkList();
+      syncAll();
+      const lastCard = workList && workList.lastElementChild;
+      const firstInput = lastCard && lastCard.querySelector('input');
+      if (firstInput) firstInput.focus();
+    };
+  }
+
+  const btnGuide = el('btnGuide');
+  if (btnGuide) {
+    btnGuide.onclick = () => {
+      const panel = el('guidePanel');
+      if (!panel) return;
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      btnGuide.setAttribute('aria-expanded', String(willOpen));
+    };
+  }
+
+  const btnSample = el('btnSample');
+  if (btnSample) {
+    btnSample.onclick = () => {
+      lastClearedSnapshot = captureSnapshot();
+      restoreSnapshot(SAMPLE_DATA);
+      if (statusEl) statusEl.textContent = 'ใส่ข้อมูลตัวอย่างให้แล้ว — ลองแก้ไขหรือเลื่อนลงไปดูตัวอย่างด้านล่างได้เลย';
+      showToast('ใส่ข้อมูลตัวอย่างเรียบร้อย', true);
+    };
+  }
+
+  const btnClear = el('btnClear');
+  if (btnClear) {
+    btnClear.onclick = () => {
+      lastClearedSnapshot = captureSnapshot();
+      document.querySelectorAll('[data-key]').forEach(node => { node.value = ''; });
+      works = [emptyWork(), emptyWork()];
+      activePreset = 'futuristic';
+      renderWorkList();
+      syncAll();
+      if (statusEl) statusEl.textContent = 'ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว';
+      showToast('ล้างข้อมูลทั้งหมดแล้ว', true);
+    };
+  }
+
+  const toastUndo = el('toastUndo');
+  if (toastUndo) {
+    toastUndo.onclick = () => {
+      if (!lastClearedSnapshot) return;
+      const snap = lastClearedSnapshot;
+      lastClearedSnapshot = null;
+      restoreSnapshot(snap);
+      const toast = el('toast');
+      if (toast) toast.classList.remove('is-visible');
+      if (statusEl) statusEl.textContent = 'กู้คืนข้อมูลก่อนหน้าเรียบร้อยแล้ว';
+    };
+  }
+
+  const tabFull = el('tabFull');
+  if (tabFull) tabFull.onclick = () => setPreviewMode('full');
+  const tabData = el('tabData');
+  if (tabData) tabData.onclick = () => setPreviewMode('data');
+  const tabVisual = el('tabVisual');
+  if (tabVisual) tabVisual.onclick = () => setPreviewMode('visual');
+
+  const btnTogglePreview = el('btnTogglePreview');
+  if (btnTogglePreview) {
+    btnTogglePreview.onclick = () => {
+      const box = el('previewBox');
+      if (!box) return;
+      const willShow = box.hidden;
+      box.hidden = !willShow;
+      btnTogglePreview.setAttribute('aria-expanded', String(willShow));
+      btnTogglePreview.textContent = willShow ? 'ซ่อนตัวอย่าง' : 'แสดงตัวอย่าง';
+    };
+  }
+
+  const btnCopy = el('btnCopy');
+  if (btnCopy) {
+    btnCopy.onclick = async () => {
+      const fullText = syncAll();
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(fullText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const box = el('previewBox');
+        if (box) box.hidden = false;
+        if (btnTogglePreview) {
+          btnTogglePreview.setAttribute('aria-expanded', 'true');
+          btnTogglePreview.textContent = 'ซ่อนตัวอย่าง';
+        }
+        setPreviewMode('full');
+        if (preview) {
+          preview.focus();
+          preview.select();
+          if (typeof preview.setSelectionRange === 'function') {
+            preview.setSelectionRange(0, preview.value.length);
+          }
+        }
+        try {
+          copied = Boolean(document.execCommand && document.execCommand('copy'));
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          if (statusEl) statusEl.textContent = 'เลือกข้อความทั้งหมดให้แล้ว กด Ctrl+C (หรือ Cmd+C) เพื่อคัดลอกได้เลย';
+          return;
+        }
+      }
+      btnCopy.textContent = '✓ คัดลอกแล้ว นำไปวางใน Canva ได้เลย';
+      if (statusEl) statusEl.textContent = 'คัดลอก Prompt ทั้งหมดแล้ว นำไปวางใน Canva AI / Canva Code ได้เลย';
+      showToast('คัดลอก Prompt เรียบร้อยแล้ว', false);
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => { btnCopy.textContent = COPY_BTN_LABEL; }, 2200);
+    };
+  }
+
+  const btnSave = el('btnSave');
+  if (btnSave) {
+    btnSave.onclick = () => {
+      const text = '\ufeff' + syncAll().replace(/\r?\n/g, '\r\n');
+      const filename = buildDownloadFilename('Portfolio-Prompt-', 'My-Portfolio-Prompt', '.txt');
+      triggerDownload(text, 'text/plain;charset=utf-8', filename);
+      if (statusEl) statusEl.textContent = 'บันทึกไฟล์ ' + filename + ' เรียบร้อยแล้ว';
+      showToast('ดาวน์โหลด ' + filename + ' แล้ว', false);
+    };
+  }
+
+  const btnExportDraft = el('btnExportDraft');
+  if (btnExportDraft) {
+    btnExportDraft.onclick = () => {
+      const json = JSON.stringify(captureSnapshot(), null, 2);
+      const filename = buildDownloadFilename('Portfolio-Draft-', 'My-Portfolio-Draft', '.json');
+      triggerDownload(json, 'application/json;charset=utf-8', filename);
+      if (statusEl) statusEl.textContent = 'บันทึกแบบร่าง ' + filename + ' เรียบร้อยแล้ว (เปิดกลับมาแก้ไขต่อได้ภายหลัง)';
+      showToast('บันทึกแบบร่าง .json แล้ว', false);
+    };
+  }
+
+  const draftInput = el('draftFileInput');
+  const btnImportDraft = el('btnImportDraft');
+  if (btnImportDraft && draftInput) {
+    btnImportDraft.onclick = () => draftInput.click();
+    draftInput.addEventListener('change', () => {
+      const file = draftInput.files && draftInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!parsed || typeof parsed !== 'object' || !parsed.fields) {
+            throw new Error('invalid-draft');
+          }
+          lastClearedSnapshot = captureSnapshot();
+          restoreSnapshot(parsed);
+          if (statusEl) statusEl.textContent = 'นำเข้าแบบร่างจาก ' + file.name + ' เรียบร้อยแล้ว';
+          showToast('โหลดแบบร่างเรียบร้อย', true);
+        } catch {
+          if (statusEl) statusEl.textContent = 'ไฟล์แบบร่างไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่บันทึกจาก Portfolio Studio';
+          showToast('ไม่สามารถอ่านไฟล์แบบร่างได้', false);
+        }
+        draftInput.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+  }
+
+  const btnJumpOutput = el('btnJumpOutput');
+  if (btnJumpOutput) {
+    btnJumpOutput.onclick = () => {
+      const out = el('sec-output');
+      if (out) out.scrollIntoView({ behavior: 'smooth' });
+    };
+  }
+
+  // Nav pill direct click highlight
+  document.querySelectorAll('.nav-pill[data-nav]').forEach(pill => {
+    pill.addEventListener('click', () => setActiveNav(pill.dataset.nav));
+  });
+
+  // Scroll Progress, Bottom Active State & Floating Jump Button
   function updateScrollBar() {
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
     const bar = el('scrollBar');
     if (bar) bar.style.width = pct.toFixed(1) + '%';
+
+    const nearBottom = max > 0 && (max - window.scrollY) < 90;
+    if (nearBottom) setActiveNav('sec-output');
+
+    if (btnJumpOutput) {
+      btnJumpOutput.classList.toggle('is-visible', window.scrollY > 360 && !nearBottom);
+    }
   }
   window.addEventListener('scroll', updateScrollBar, { passive: true });
 
   if (typeof IntersectionObserver !== 'undefined') {
-    const navMap = new Map();
-    document.querySelectorAll('.nav-pill[data-nav]').forEach(p => navMap.set(p.dataset.nav, p));
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navMap.forEach(p => p.classList.remove('is-active'));
-          const active = navMap.get(entry.target.id);
-          if (active) active.classList.add('is-active');
-        }
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
       });
-    }, { rootMargin: '-25% 0px -60% 0px' });
+    }, { rootMargin: '-22% 0px -58% 0px' });
     ['sec-home', 'sec-about', 'sec-work', 'sec-contact', 'sec-style', 'sec-output'].forEach(id => {
       const sec = el(id);
       if (sec) io.observe(sec);
@@ -1832,14 +2623,19 @@ const PROMPT_SPEC = {
   updateScrollBar();
   window.addEventListener('pageshow', () => { syncAll(); updateScrollBar(); });
 
-  // Expose lightweight hooks for automated testing without polluting UX
+  // Expose lightweight hooks for automated testing
   window.__PORTFOLIO_STUDIO__ = {
     PROMPT_SPEC,
     generateFullPrompt,
     generateDataOnly,
     syncAll,
+    captureSnapshot,
+    restoreSnapshot,
+    setPreviewMode,
+    moveWork,
+    removeWork,
     getWorks: () => works,
-    addWork: () => el('btnAddWork').click()
+    addWork: () => btnAddWork && btnAddWork.click()
   };
 })();
 </script>
